@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mot de passe oublié - SEPSI Vulgarisation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="database.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .reset-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+
+        .logo-section {
+            margin-bottom: 2rem;
+        }
+
+        .logo-section i {
+            font-size: 4rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        .logo-section h1 {
+            color: #1e293b;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-section p {
+            color: #64748b;
+            font-size: 1rem;
+        }
+
+        .reset-header {
+            margin-bottom: 2rem;
+        }
+
+        .reset-header h2 {
+            color: #1d4ed8;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .reset-header p {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #374151;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1.1rem;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .reset-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            background: #d1fae5;
+            border: 1px solid #10b981;
+            color: #065f46;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .success-message h3 {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            border: 1px solid #ef4444;
+            color: #dc2626;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .back-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .back-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #1d4ed8;
+            transform: translateX(-2px);
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border: 1px solid #0ea5e9;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .info-box h4 {
+            color: #0c4a6e;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-box ul {
+            color: #0369a1;
+            margin-left: 1rem;
+        }
+
+        .info-box li {
+            margin-bottom: 0.25rem;
+        }
+
+        .back-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-home:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .reset-container {
+                margin: 1rem;
+                padding: 2rem;
+            }
+            
+            .logo-section h1 {
+                font-size: 1.5rem;
+            }
+            
+            .back-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reset-container {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <a href="connexion.html" class="back-home">
+        <i class="fas fa-arrow-left"></i>
+        Retour à la connexion
+    </a>
+
+    <div class="reset-container">
+        <div class="logo-section">
+            <i class="fas fa-key"></i>
+            <h1>SEPSI Vulgarisation</h1>
+            <p>Récupération de mot de passe</p>
+        </div>
+
+        <div class="reset-header">
+            <h2>
+                <i class="fas fa-unlock-alt"></i>
+                Mot de passe oublié ?
+            </h2>
+            <p>Pas de problème ! Entrez votre adresse email et nous vous enverrons un lien pour réinitialiser votre mot de passe.</p>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="errorText">Une erreur s'est produite</span>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <h3><i class="fas fa-check-circle"></i> Email envoyé !</h3>
+            <p><strong>Vérifiez votre boîte de réception</strong></p>
+            <p>Si cette adresse email est associée à un compte, vous recevrez un lien de réinitialisation dans quelques minutes.</p>
+            <p><small>N'oubliez pas de vérifier vos spams si vous ne recevez rien.</small></p>
+        </div>
+
+        <form id="resetForm">
+            <div class="form-group">
+                <label for="email">Adresse email</label>
+                <div class="input-wrapper">
+                    <input type="email" id="email" class="form-control" placeholder="votre@email.com" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="reset-btn" id="resetBtn">
+                <i class="fas fa-paper-plane"></i>
+                Envoyer le lien de réinitialisation
+            </button>
+        </form>
+
+        <div class="info-box">
+            <h4><i class="fas fa-info-circle"></i> Informations importantes</h4>
+            <ul>
+                <li>Le lien de réinitialisation est valide pendant 24 heures</li>
+                <li>Vérifiez votre dossier spam si vous ne recevez pas l'email</li>
+                <li>Contactez le support si le problème persiste</li>
+            </ul>
+        </div>
+
+        <div class="back-links">
+            <a href="connexion.html" class="back-link">
+                <i class="fas fa-sign-in-alt"></i>
+                Retour à la connexion
+            </a>
+            <a href="index.html" class="back-link">
+                <i class="fas fa-home"></i>
+                Accueil
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Auto-focus sur le champ email
+        document.getElementById('email').focus();
+
+        // Gestion du formulaire
+        const resetForm = document.getElementById('resetForm');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const resetBtn = document.getElementById('resetBtn');
+
+        resetForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            
+            // Cacher les messages précédents
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            
+            // Validation de base
+            if (!email) {
+                showError('Veuillez entrer votre adresse email');
+                return;
+            }
+
+            // Validation du format email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showError('Veuillez entrer une adresse email valide');
+                return;
+            }
+
+            // Désactiver le bouton et afficher le loading
+            resetBtn.disabled = true;
+            resetBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+
+            // Simulation d'envoi d'email
+            setTimeout(() => {
+                try {
+                    // Vérifier si l'email existe (optionnel avec la base de données)
+                    const userExists = window.UserDatabase && window.UserDatabase.checkEmailExists(email);
+                    
+                    // Toujours afficher le succès pour des raisons de sécurité
+                    resetForm.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    
+                    // Log pour le développement
+                    if (userExists) {
+                        console.log('📧 Email de réinitialisation envoyé à:', email);
+                    } else {
+                        console.log('📧 Email non trouvé, mais message de succès affiché pour la sécurité');
+                    }
+                    
+                } catch (error) {
+                    console.error('Erreur lors de la vérification:', error);
+                    // Toujours afficher le succès même en cas d'erreur
+                    resetForm.style.display = 'none';
+                    successMessage.style.display = 'block';
+                }
+                
+                // Réactiver le bouton
+                resetBtn.disabled = false;
+                resetBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Envoyer le lien de réinitialisation';
+                
+            }, 2500); // Délai de 2.5 secondes pour réalisme
+        });
+
+        function showError(message) {
+            document.getElementById('errorText').textContent = message;
+            errorMessage.style.display = 'block';
+            
+            // Animation shake
+            resetForm.style.animation = 'shake 0.5s ease-in-out';
+            setTimeout(() => {
+                resetForm.style.animation = '';
+            }, 500);
+        }
+
+        // Animation shake CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

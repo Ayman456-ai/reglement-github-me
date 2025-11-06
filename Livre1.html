@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livre 1 - Connaissances de base | Sécurité Incendie</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header { background: linear-gradient(135deg, #1d4ed8, #3b82f6); color: white; padding: 2rem 0; text-align: center; }
+        .book-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .book-header .subtitle { font-size: 1.2rem; opacity: 0.9; }
+        .book-meta { background: white; padding: 1rem; border-radius: 10px; margin: 1rem auto; max-width: 600px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .meta-item { text-align: center; }
+        .meta-item i { color: #3b82f6; margin-right: 0.5rem; }
+        .nav-breadcrumb { background: white; padding: 1rem; margin: 1rem 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .nav-breadcrumb a { color: #3b82f6; text-decoration: none; }
+        .nav-breadcrumb a:hover { text-decoration: underline; }
+        .content { background: white; padding: 2rem; margin: 1rem 0; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .chapter { margin-bottom: 2rem; padding: 1.5rem; border-left: 4px solid #3b82f6; background: #f8f9fa; border-radius: 0 8px 8px 0; }
+        .chapter h3 { color: #1d4ed8; margin-bottom: 1rem; font-size: 1.3rem; }
+        .chapter-content { margin-left: 1rem; }
+        .chapter-content h4 { color: #374151; margin: 1rem 0 0.5rem 0; }
+        .chapter-content p { margin-bottom: 0.8rem; }
+        .chapter-content ul { margin: 0.8rem 0; padding-left: 1.5rem; }
+        .chapter-content li { margin-bottom: 0.5rem; }
+        .highlight-box { background: #dbeafe; border: 1px solid #3b82f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .highlight-box h4 { color: #1d4ed8; margin-bottom: 0.5rem; }
+        .prerequisites { background: #f0f7ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .prerequisites h4 { color: #1d4ed8; margin-bottom: 0.5rem; }
+        .objectives { background: #f0f7ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .objectives h4 { color: #1d4ed8; margin-bottom: 0.5rem; }
+        .back-button { display: inline-block; background: #3b82f6; color: white; padding: 0.75rem 1.5rem; text-decoration: none; border-radius: 25px; margin: 1rem 0; transition: all 0.3s ease; }
+        .back-button:hover { background: #1d4ed8; transform: translateY(-2px); }
+        .progress-bar { background: #e5e7eb; height: 8px; border-radius: 4px; margin: 1rem 0; }
+        .progress-fill { background: linear-gradient(90deg, #3b82f6, #1d4ed8); height: 100%; border-radius: 4px; width: 14.3%; }
+        @media (max-width: 768px) { .book-header h1 { font-size: 2rem; } .meta-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="book-header">
+                <h1><i class="fas fa-book"></i> Livre 1 - Prévention et Sécurité Incendie</h1>
+                <p class="subtitle">Fondamentaux de la prévention, conception et moyens de secours</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="nav-breadcrumb">
+            <a href="index.html"><i class="fas fa-home"></i> Accueil</a> > 
+            <a href="index.html#formations">Formations</a> > 
+            <span>Livre 1 - Connaissances de base</span>
+        </div>
+
+        <div class="book-meta">
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <strong>Niveau :</strong> Débutant
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-clock"></i>
+                    <strong>Durée :</strong> 35 heures
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-calendar"></i>
+                    <strong>Mise à jour :</strong> Janvier 2025
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-list"></i>
+                    <strong>Chapitres :</strong> 8 chapitres
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p style="text-align: center; margin-top: 0.5rem; color: #666;">Progression : 1/7 livres</p>
+        </div>
+
+        <div class="objectives">
+            <h4><i class="fas fa-target"></i> Objectifs d'apprentissage</h4>
+            <p>À l'issue de ce livre, vous maîtriserez les principes de prévention incendie, le comportement au feu des matériaux, la conception des bâtiments sécurisés, et les moyens de secours essentiels.</p>
+        </div>
+
+        <div class="prerequisites">
+            <h4><i class="fas fa-exclamation-triangle"></i> Prérequis</h4>
+            <p>Aucun prérequis nécessaire. Ce livre constitue le point de départ de votre formation en sécurité incendie.</p>
+        </div>
+
+        <div class="content">
+            <h2><i class="fas fa-list-ol"></i> Table des matières</h2>
+            
+            <!-- Sommaire interactif avec filtres -->
+            <div class="table-of-contents" style="background: #f8f9fa; border: 2px solid #e5e7eb; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0;">
+                <div class="toc-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                    <h3 style="color: #1d4ed8; margin: 0;"><i class="fas fa-search"></i> Navigation rapide</h3>
+                    <div class="search-controls" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <input type="text" id="tocSearch" placeholder="Rechercher dans le contenu..." 
+                               style="padding: 0.5rem 1rem; border: 2px solid #d1d5db; border-radius: 20px; font-size: 0.9rem; min-width: 200px;">
+                        <select id="tocFilter" style="padding: 0.5rem 1rem; border: 2px solid #d1d5db; border-radius: 8px; font-size: 0.9rem;">
+                            <option value="all">Tous les chapitres</option>
+                            <option value="generalites">Généralités</option>
+                            <option value="reglementation">Réglementation</option>
+                            <option value="classification">Classification</option>
+                            <option value="construction">Construction</option>
+                            <option value="exploitation">Exploitation</option>
+                            <option value="evacuation">Évacuation</option>
+                            <option value="equipements">Équipements</option>
+                        </select>
+                        <button id="expandAll" style="padding: 0.5rem 1rem; background: #3b82f6; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 0.9rem;">
+                            <i class="fas fa-expand-alt"></i> Tout développer
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="toc-summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="toc-item" data-category="generalites" data-target="chapter-1-1" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #3b82f6; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #1d4ed8; margin-bottom: 0.5rem; font-size: 1rem;">1.1 - Généralités sur la sécurité incendie</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Définitions, enjeux, statistiques et concepts fondamentaux</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Définitions et concepts</span> <span>• Enjeux</span> <span>• Statistiques</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="reglementation" data-target="chapter-1-2" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #10b981; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #059669; margin-bottom: 0.5rem; font-size: 1rem;">1.2 - Réglementation française</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Code de la construction, arrêtés ministériels, normes</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Code construction</span> <span>• Arrêtés</span> <span>• Normes</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="classification" data-target="chapter-1-3" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #f59e0b; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #d97706; margin-bottom: 0.5rem; font-size: 1rem;">1.3 - Classification des établissements</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Types d'établissements, effectifs, seuils, IGH</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Types ERP</span> <span>• Effectifs</span> <span>• IGH</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="construction" data-target="chapter-1-4" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #ef4444; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #dc2626; margin-bottom: 0.5rem; font-size: 1rem;">1.4 - Construction et aménagement</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Résistance au feu, réaction au feu, structures</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Résistance feu</span> <span>• Réaction feu</span> <span>• Structures</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="exploitation" data-target="chapter-1-5" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #8b5cf6; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #7c3aed; margin-bottom: 0.5rem; font-size: 1rem;">1.5 - Exploitation et maintenance</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Obligations exploitant, maintenance, contrôles</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Obligations</span> <span>• Maintenance</span> <span>• Contrôles</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="evacuation" data-target="chapter-1-6" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #06b6d4; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #0891b2; margin-bottom: 0.5rem; font-size: 1rem;">1.6 - Évacuation et issues de secours</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Principes évacuation, signalisation, PMR</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Principes</span> <span>• Signalisation</span> <span>• PMR</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="equipements" data-target="chapter-1-7" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #84cc16; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #65a30d; margin-bottom: 0.5rem; font-size: 1rem;">1.7 - Équipements de sécurité</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Détection, alarme, moyens d'extinction</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Détection</span> <span>• Alarme</span> <span>• Extinction</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="search-results" id="searchResults" style="display: none; background: white; border-radius: 8px; padding: 1rem; margin-top: 1rem;">
+                    <h4 style="color: #1d4ed8; margin-bottom: 1rem;"><i class="fas fa-search"></i> Résultats de recherche</h4>
+                    <div id="resultsContainer"></div>
+                </div>
+            </div>
+            
+            <div class="chapter" id="chapter-1-1">
+                <h3>Chapitre 1.1 - Généralités sur la sécurité incendie</h3>
+                <div class="chapter-content">
+                    <h4>1.1.1 Définitions et concepts de base</h4>
+                    <p>Introduction aux notions fondamentales : feu, combustion, triangle du feu, tétraèdre du feu, classes de feux, modes de propagation.</p>
+                    
+                    <h4>1.1.2 Enjeux de la sécurité incendie</h4>
+                    <p>Protection des personnes, protection des biens, continuité d'activité, impact environnemental, coûts économiques.</p>
+                    
+                    <h4>1.1.3 Statistiques et retours d'expérience</h4>
+                    <p>Analyse des statistiques nationales, études de cas, enseignements tirés des accidents majeurs.</p>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-lightbulb"></i> Point clé</h4>
+                        <p>La sécurité incendie repose sur trois piliers : la prévention, la protection et l'évacuation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-1-2">
+                <h3>Chapitre 1.2 - Réglementation française</h3>
+                <div class="chapter-content">
+                    <h4>1.2.1 Code de la construction et de l'habitation</h4>
+                    <p>Articles R111-1 à R111-51 pour l'habitation, R122-1 à R122-29 pour les IGH, R123-1 à R123-55 pour les ERP.</p>
+                    
+                    <h4>1.2.2 Arrêtés ministériels</h4>
+                    <p>Arrêté du 25 juin 1980 (ERP), arrêté du 30 décembre 2011 (IGH), arrêté du 31 janvier 1986 (habitation).</p>
+                    
+                    <h4>1.2.3 Normes et référentiels</h4>
+                    <p>Normes NF, normes EN, guides techniques, circulaires d'application.</p>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-gavel"></i> Réglementation clé</h4>
+                        <p>L'arrêté du 25 juin 1980 modifié constitue le texte de référence pour les ERP.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-1-3">
+                <h3>Chapitre 1.3 - Classification des établissements</h3>
+                <div class="chapter-content">
+                    <h4>1.3.1 Types d'établissements</h4>
+                    <p>Classification par type (J, L, M, N, O, P, R, S, T, U, V, W, X, Y) et par catégorie (1ère à 5ème).</p>
+                    
+                    <h4>1.3.2 Effectifs et seuils</h4>
+                    <p>Calcul des effectifs, seuils de classement, méthodes de comptage, cas particuliers.</p>
+                    
+                    <h4>1.3.3 Immeubles de Grande Hauteur (IGH)</h4>
+                    <p>Définition, classification, spécificités réglementaires, obligations particulières.</p>
+                </div>
+            </div>
+
+            <div class="chapter">
+                <h3>Chapitre 1.1 - Prévention contre l'incendie</h3>
+                <div class="chapter-content">
+                    <h4>1.1.1 - Généralités</h4>
+                    <p>La prévention contre l'incendie constitue l'ensemble des mesures prises pour éviter la naissance d'un incendie, limiter sa propagation et faciliter son extinction. Elle s'appuie sur une approche globale intégrant la conception, la construction, l'exploitation et la maintenance des bâtiments.</p>
+                    
+                    <h4>1.1.2 - La Prévention</h4>
+                    <p>La prévention comprend toutes les mesures destinées à éviter la naissance d'un incendie :</p>
+                    <ul>
+                        <li>Élimination ou réduction des sources d'ignition</li>
+                        <li>Contrôle des matières combustibles</li>
+                        <li>Séparation des sources d'ignition et des combustibles</li>
+                        <li>Formation et sensibilisation du personnel</li>
+                        <li>Maintenance préventive des installations</li>
+                    </ul>
+                    
+                    <h4>1.1.3 - La prévision</h4>
+                    <p>La prévision consiste à anticiper les risques d'incendie par :</p>
+                    <ul>
+                        <li>L'analyse des risques spécifiques à chaque activité</li>
+                        <li>L'évaluation des scénarios d'incendie possibles</li>
+                        <li>La planification des mesures de protection adaptées</li>
+                        <li>L'organisation des secours et de l'évacuation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="chapter">
+                <h3>Chapitre 1.2 - Le Comportement au feu</h3>
+                <div class="chapter-content">
+                    <h4>1.2.1 - Définitions</h4>
+                    <p>Le comportement au feu d'un matériau ou d'un élément de construction caractérise sa réaction face à l'action du feu. Il se décompose en deux notions distinctes :</p>
+                    <ul>
+                        <li><strong>La résistance au feu</strong> : aptitude d'un élément à conserver ses propriétés physiques et mécaniques</li>
+                        <li><strong>La réaction au feu</strong> : comportement d'un matériau qui, par sa décomposition, alimente le feu</li>
+                    </ul>
+                    
+                    <h4>1.2.2 - La résistance au feu</h4>
+                    <p>La résistance au feu s'exprime par trois critères :</p>
+                    <ul>
+                        <li><strong>R (Résistance mécanique)</strong> : capacité portante sous charge</li>
+                        <li><strong>E (Étanchéité)</strong> : non-passage des flammes et gaz chauds</li>
+                        <li><strong>I (Isolation thermique)</strong> : limitation de l'élévation de température</li>
+                    </ul>
+                    <p>Les durées de résistance normalisées sont : 15, 30, 45, 60, 90, 120, 180, 240, 360 minutes.</p>
+                    
+                    <h4>1.2.3 - La réaction au feu</h4>
+                    <p>Classification européenne des matériaux :</p>
+                    <ul>
+                        <li><strong>A1, A2</strong> : Incombustibles</li>
+                        <li><strong>B</strong> : Combustibles, contribution très limitée</li>
+                        <li><strong>C</strong> : Combustibles, contribution limitée</li>
+                        <li><strong>D</strong> : Combustibles, contribution acceptable</li>
+                        <li><strong>E</strong> : Combustibles, comportement acceptable</li>
+                        <li><strong>F</strong> : Non classés ou non conformes</li>
+                    </ul>
+                    <p>Indices complémentaires : s (fumées), d (gouttelettes enflammées).</p>
+                </div>
+            </div>
+
+            <div class="chapter">
+                <h3>Chapitre 1.3 - La conception des bâtiments</h3>
+                <div class="chapter-content">
+                    <h4>1.3.1 - L'isolement des bâtiments</h4>
+                    <p>L'isolement vise à éviter la propagation du feu d'un bâtiment à l'autre :</p>
+                    <ul>
+                        <li>Distance d'isolement réglementaire entre bâtiments</li>
+                        <li>Murs coupe-feu entre bâtiments mitoyens</li>
+                        <li>Protection des baies en vis-à-vis</li>
+                        <li>Toitures et terrasses accessibles aux secours</li>
+                    </ul>
+                    
+                    <h4>1.3.2 - La stabilité au feu des structures</h4>
+                    <p>Les structures doivent conserver leur stabilité pendant l'évacuation et l'intervention des secours :</p>
+                    <ul>
+                        <li>Calcul de la résistance au feu des éléments porteurs</li>
+                        <li>Protection des structures métalliques</li>
+                        <li>Dimensionnement des éléments en béton</li>
+                        <li>Assemblages et liaisons résistants au feu</li>
+                    </ul>
+                    
+                    <h4>1.3.3 - L'accessibilité des bâtiments</h4>
+                    <p>Les bâtiments doivent être accessibles aux services de secours :</p>
+                    <ul>
+                        <li>Voies d'accès de largeur et résistance suffisantes</li>
+                        <li>Aires de retournement pour les véhicules</li>
+                        <li>Espaces libres autour des bâtiments</li>
+                        <li>Accès aux différents niveaux du bâtiment</li>
+                    </ul>
+                    
+                    <h4>1.3.4 - Les façades</h4>
+                    <p>Les façades participent à la sécurité incendie :</p>
+                    <ul>
+                        <li>Réaction au feu des matériaux de façade</li>
+                        <li>Résistance au feu des éléments de structure</li>
+                        <li>Protection des baies contre la propagation verticale</li>
+                        <li>Règles spécifiques aux façades rideaux</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-1-7">
+                <h3>Chapitre 1.7 - Équipements de sécurité</h3>
+                <div class="chapter-content">
+                    <h4>1.7.1 Détection incendie</h4>
+                    <p>Types de détecteurs, implantation, maintenance, normes applicables.</p>
+                    
+                    <h4>1.7.2 Alarme et évacuation</h4>
+                    <p>Systèmes d'alarme, évacuation différée, alarme de type 4, consignes.</p>
+                    
+                    <h4>1.7.3 Moyens d'extinction</h4>
+                    <p>Extincteurs, robinets d'incendie armés, sprinklers, systèmes automatiques.</p>
+                </div>
+            </div>
+
+            <div class="chapter">
+                <h3>Chapitre 1.4 - Le compartimentage</h3>
+                <div class="chapter-content">
+                    <h4>1.4.1 - Objectifs du compartimentage</h4>
+                    <p>Le compartimentage vise à :</p>
+                    <ul>
+                        <li>Limiter la propagation du feu et des fumées</li>
+                        <li>Faciliter l'évacuation des occupants</li>
+                        <li>Permettre l'intervention des secours</li>
+                        <li>Protéger les biens et l'activité</li>
+                    </ul>
+                    
+                    <h4>1.4.2 - Principes du compartimentage</h4>
+                    <p>Le compartimentage s'effectue par :</p>
+                    <ul>
+                        <li>Des parois coupe-feu verticales et horizontales</li>
+                        <li>Des portes coupe-feu ou pare-flammes</li>
+                        <li>Le calfeutrement des traversées de parois</li>
+                        <li>La continuité des éléments de compartimentage</li>
+                    </ul>
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-shield-alt"></i> Point important</h4>
+                        <p>La continuité du compartimentage doit être assurée dans toutes les directions, y compris aux traversées de gaines et canalisations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chapter">
+                <h3>Chapitre 1.5 - Le désenfumage</h3>
+                <div class="chapter-content">
+                    <h4>1.5.1 - Objectifs du désenfumage</h4>
+                    <p>Le désenfumage a pour objectifs :</p>
+                    <ul>
+                        <li>Faciliter l'évacuation des occupants</li>
+                        <li>Limiter la propagation de l'incendie</li>
+                        <li>Faciliter l'intervention des secours</li>
+                        <li>Réduire les effets thermiques</li>
+                    </ul>
+                    
+                    <h4>1.5.2 - Principes du désenfumage</h4>
+                    <p>Le désenfumage peut être :</p>
+                    <ul>
+                        <li><strong>Naturel</strong> : par tirage thermique et action du vent</li>
+                        <li><strong>Mécanique</strong> : par extraction forcée des fumées</li>
+                        <li><strong>Mixte</strong> : combinaison des deux systèmes</li>
+                    </ul>
+                    
+                    <h4>1.5.3 - Conditions du désenfumage</h4>
+                    <p>Le désenfumage doit respecter :</p>
+                    <ul>
+                        <li>Les débits d'extraction réglementaires</li>
+                        <li>Les surfaces d'amenée d'air</li>
+                        <li>La répartition des exutoires</li>
+                        <li>Le déclenchement automatique et manuel</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="chapter">
+                <h3>Chapitre 1.6 - Les dégagements</h3>
+                <div class="chapter-content">
+                    <h4>1.6.1 - Généralités</h4>
+                    <p>Les dégagements comprennent :</p>
+                    <ul>
+                        <li>Les portes et sorties</li>
+                        <li>Les couloirs, circulation horizontales</li>
+                        <li>Les escaliers et rampes</li>
+                        <li>Les halls et vestibules</li>
+                    </ul>
+                    <p>Ils doivent permettre l'évacuation rapide et sûre de tous les occupants.</p>
+                    
+                    <h4>1.6.2 - La Conception des dégagements, des escaliers et des portes</h4>
+                    <p><strong>Dégagements :</strong></p>
+                    <ul>
+                        <li>Largeur calculée en unités de passage (UP = 0,60 m)</li>
+                        <li>Nombre et répartition selon l'effectif</li>
+                        <li>Distance maximale à parcourir</li>
+                        <li>Balisage et éclairage de sécurité</li>
+                    </ul>
+                    
+                    <p><strong>Escaliers :</strong></p>
+                    <ul>
+                        <li>Largeur minimale selon l'effectif évacué</li>
+                        <li>Hauteur de marche et giron normalisés</li>
+                        <li>Main courante obligatoire</li>
+                        <li>Paliers de repos réglementaires</li>
+                    </ul>
+                    
+                    <p><strong>Portes :</strong></p>
+                    <ul>
+                        <li>Ouverture dans le sens de l'évacuation</li>
+                        <li>Largeur de passage libre minimale</li>
+                        <li>Dispositifs de fermeture adaptés</li>
+                        <li>Résistance au feu si nécessaire</li>
+                    </ul>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-running"></i> Point important</h4>
+                        <p>La largeur des dégagements doit permettre l'évacuation de l'effectif théorique dans les temps réglementaires, généralement inférieurs à 3 minutes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chapter">
+                <h3>Chapitre 1.7 - Moyens de secours</h3>
+                <div class="chapter-content">
+                    <h4>1.7.1 - Généralités</h4>
+                    <p>Les moyens de secours comprennent :</p>
+                    <ul>
+                        <li>Les moyens de lutte contre l'incendie</li>
+                        <li>Les systèmes de sécurité incendie</li>
+                        <li>Le service de sécurité incendie</li>
+                        <li>Les systèmes d'alerte</li>
+                    </ul>
+                    
+                    <h4>1.7.2 - Moyens de lutte contre l'incendie</h4>
+                    <p><strong>Extincteurs :</strong></p>
+                    <ul>
+                        <li>Répartition selon les risques et surfaces</li>
+                        <li>Types d'agents extincteurs adaptés</li>
+                        <li>Signalisation et accessibilité</li>
+                        <li>Vérification et maintenance périodiques</li>
+                    </ul>
+                    
+                    <p><strong>Robinets d'Incendie Armés (RIA) :</strong></p>
+                    <ul>
+                        <li>Implantation selon la surface à protéger</li>
+                        <li>Pression et débit d'eau requis</li>
+                        <li>Longueur de tuyau et accessibilité</li>
+                        <li>Essais périodiques obligatoires</li>
+                    </ul>
+                    
+                    <p><strong>Colonnes sèches et humides :</strong></p>
+                    <ul>
+                        <li>Installation selon la hauteur du bâtiment</li>
+                        <li>Raccordements normalisés pour les secours</li>
+                        <li>Prises d'eau à chaque niveau</li>
+                        <li>Alimentation et surpression</li>
+                    </ul>
+                    
+                    <p><strong>Systèmes d'extinction automatique :</strong></p>
+                    <ul>
+                        <li>Sprinkleurs à eau pulvérisée</li>
+                        <li>Systèmes à gaz inerte ou inhibiteur</li>
+                        <li>Systèmes à mousse pour liquides inflammables</li>
+                        <li>Déclenchement automatique et supervision</li>
+                    </ul>
+                    
+                    <h4>1.7.3 - Service de sécurité incendie</h4>
+                    <p><strong>Organisation du service :</strong></p>
+                    <ul>
+                        <li>Service de sécurité incendie et d'assistance à personnes (SSIAP)</li>
+                        <li>Qualification et formation du personnel</li>
+                        <li>Effectifs selon la catégorie d'établissement</li>
+                        <li>Consignes et procédures d'intervention</li>
+                    </ul>
+                    
+                    <p><strong>Missions du service :</strong></p>
+                    <ul>
+                        <li>Surveillance des installations de sécurité</li>
+                        <li>Entretien de base des équipements</li>
+                        <li>Accueil et information du public</li>
+                        <li>Intervention en cas d'incident</li>
+                        <li>Évacuation et guidage des secours</li>
+                    </ul>
+                    
+                    <h4>1.7.4 - Système de sécurité incendie</h4>
+                    <p><strong>Définition et composition :</strong></p>
+                    <p>Le Système de Sécurité Incendie (SSI) comprend l'ensemble des matériels servant à collecter toutes les informations ou ordres liés à la seule sécurité incendie, à les traiter et à effectuer les fonctions nécessaires à la mise en sécurité d'un bâtiment ou d'un établissement.</p>
+                    
+                    <p><strong>Classification des SSI :</strong></p>
+                    <ul>
+                        <li><strong>SSI de catégorie A</strong> : Système complet avec Système de Détection Incendie (SDI) et Système de Mise en Sécurité Incendie (SMSI)</li>
+                        <li><strong>SSI de catégorie B</strong> : SDI + SMSI de fonction restreinte</li>
+                        <li><strong>SSI de catégorie C</strong> : SDI seul avec report d'alarme</li>
+                        <li><strong>SSI de catégorie D</strong> : Détecteurs autonomes déclencheurs</li>
+                        <li><strong>SSI de catégorie E</strong> : Équipement d'alarme du type 4</li>
+                    </ul>
+                    
+                    <p><strong>Système de Détection Incendie (SDI) :</strong></p>
+                    <ul>
+                        <li>Détecteurs automatiques d'incendie</li>
+                        <li>Déclencheurs manuels</li>
+                        <li>Équipement de contrôle et de signalisation</li>
+                        <li>Équipements d'alimentation électrique de sécurité</li>
+                    </ul>
+                    
+                    <p><strong>Système de Mise en Sécurité Incendie (SMSI) :</strong></p>
+                    <ul>
+                        <li>Déclenchement des dispositifs d'évacuation des fumées</li>
+                        <li>Arrêt de la ventilation</li>
+                        <li>Fermeture des clapets coupe-feu</li>
+                        <li>Déverrouillage des issues de secours</li>
+                        <li>Mise à l'arrêt d'installations techniques</li>
+                    </ul>
+                    
+                    <h4>1.7.5 - Système d'alerte</h4>
+                    <p><strong>Objectifs du système d'alerte :</strong></p>
+                    <ul>
+                        <li>Avertir les occupants de la nécessité d'évacuer</li>
+                        <li>Donner l'alerte aux services de secours</li>
+                        <li>Guider l'évacuation par des messages appropriés</li>
+                    </ul>
+                    
+                    <p><strong>Types d'alarme :</strong></p>
+                    <ul>
+                        <li><strong>Alarme générale sélective (AGS)</strong> : Évacuation par zones successives</li>
+                        <li><strong>Alarme générale (AG)</strong> : Évacuation immédiate de tout l'établissement</li>
+                        <li><strong>Alarme restreinte</strong> : Information du personnel de sécurité uniquement</li>
+                    </ul>
+                    
+                    <p><strong>Équipements d'alerte :</strong></p>
+                    <ul>
+                        <li>Blocs autonomes d'alarme sonore (BAAS)</li>
+                        <li>Diffuseurs sonores et lumineux</li>
+                        <li>Systèmes de sonorisation de sécurité</li>
+                        <li>Tableaux de signalisation</li>
+                    </ul>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-bell"></i> Point important</h4>
+                        <p>Le système d'alerte doit être audible dans toutes les parties de l'établissement et permettre la diffusion de messages d'évacuation clairs et compréhensibles.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4><i class="fas fa-certificate"></i> Évaluation</h4>
+                <p>Chaque chapitre se termine par un quiz d'auto-évaluation. Un examen final valide l'acquisition des connaissances.</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 2rem 0;">
+            <a href="index.html#formations" class="back-button">
+                <i class="fas fa-arrow-left"></i> Retour aux formations
+            </a>
+            <a href="Livre2.html" class="back-button" style="background: #10b981; margin-left: 1rem;">
+                <i class="fas fa-arrow-right"></i> Livre 2 - Thématiques avancées
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Données des chapitres pour la recherche
+        const chaptersData = {
+            'chapter-1-1': {
+                title: '1.1 - Généralités sur la sécurité incendie',
+                category: 'generalites',
+                keywords: ['définitions', 'concepts', 'feu', 'combustion', 'triangle', 'tétraèdre', 'classes', 'enjeux', 'protection', 'statistiques', 'accidents'],
+                content: 'Définitions et concepts de base, enjeux de la sécurité incendie, statistiques et retours d\'expérience'
+            },
+            'chapter-1-2': {
+                title: '1.2 - Réglementation française',
+                category: 'reglementation',
+                keywords: ['code', 'construction', 'habitation', 'arrêtés', 'ministériels', 'normes', 'ERP', 'IGH', 'référentiels'],
+                content: 'Code de la construction et de l\'habitation, arrêtés ministériels, normes et référentiels'
+            },
+            'chapter-1-3': {
+                title: '1.3 - Classification des établissements',
+                category: 'classification',
+                keywords: ['types', 'établissements', 'ERP', 'catégorie', 'effectifs', 'seuils', 'IGH', 'classification'],
+                content: 'Types d\'établissements, effectifs et seuils, Immeubles de Grande Hauteur'
+            },
+            'chapter-1-4': {
+                title: '1.4 - Construction et aménagement',
+                category: 'construction',
+                keywords: ['résistance', 'feu', 'réaction', 'matériaux', 'structures', 'stabilité', 'essais', 'classification'],
+                content: 'Résistance au feu, réaction au feu, comportement des structures'
+            },
+            'chapter-1-5': {
+                title: '1.5 - Exploitation et maintenance',
+                category: 'exploitation',
+                keywords: ['obligations', 'exploitant', 'maintenance', 'équipements', 'contrôles', 'inspections', 'formation'],
+                content: 'Obligations de l\'exploitant, maintenance des équipements, contrôles et inspections'
+            },
+            'chapter-1-6': {
+                title: '1.6 - Évacuation et issues de secours',
+                category: 'evacuation',
+                keywords: ['évacuation', 'dégagements', 'largeurs', 'signalisation', 'éclairage', 'PMR', 'accessibilité'],
+                content: 'Principes de l\'évacuation, signalisation et éclairage, accessibilité et PMR'
+            },
+            'chapter-1-7': {
+                title: '1.7 - Équipements de sécurité',
+                category: 'equipements',
+                keywords: ['détection', 'incendie', 'alarme', 'extinction', 'extincteurs', 'sprinklers', 'systèmes'],
+                content: 'Détection incendie, alarme et évacuation, moyens d\'extinction'
+            }
+        };
+
+        // Navigation vers les chapitres
+        document.querySelectorAll('.toc-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const target = this.getAttribute('data-target');
+                const element = document.getElementById(target);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Highlight temporaire
+                    element.style.boxShadow = '0 0 20px rgba(59, 130, 246, 0.3)';
+                    setTimeout(() => {
+                        element.style.boxShadow = '';
+                    }, 2000);
+                }
+            });
+
+            // Effet hover
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+                this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            });
+
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+            });
+        });
+
+        // Filtrage par catégorie
+        document.getElementById('tocFilter').addEventListener('change', function() {
+            const selectedCategory = this.value;
+            const tocItems = document.querySelectorAll('.toc-item');
+            
+            tocItems.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                if (selectedCategory === 'all' || itemCategory === selectedCategory) {
+                    item.style.display = 'block';
+                    item.style.opacity = '1';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Recherche dans le contenu
+        document.getElementById('tocSearch').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            const resultsContainer = document.getElementById('resultsContainer');
+            const searchResults = document.getElementById('searchResults');
+            
+            if (searchTerm.length < 2) {
+                searchResults.style.display = 'none';
+                return;
+            }
+
+            const results = [];
+            
+            // Recherche dans les données des chapitres
+            Object.keys(chaptersData).forEach(chapterId => {
+                const chapter = chaptersData[chapterId];
+                const score = calculateRelevanceScore(chapter, searchTerm);
+                
+                if (score > 0) {
+                    results.push({
+                        id: chapterId,
+                        chapter: chapter,
+                        score: score
+                    });
+                }
+            });
+
+            // Tri par pertinence
+            results.sort((a, b) => b.score - a.score);
+
+            // Affichage des résultats
+            if (results.length > 0) {
+                resultsContainer.innerHTML = results.map(result => `
+                    <div class="search-result-item" data-target="${result.id}" style="padding: 0.75rem; border: 1px solid #e5e7eb; border-radius: 6px; margin-bottom: 0.5rem; cursor: pointer; transition: all 0.3s ease;">
+                        <h5 style="color: #1d4ed8; margin-bottom: 0.25rem; font-size: 0.9rem;">${result.chapter.title}</h5>
+                        <p style="font-size: 0.8rem; color: #666; margin: 0;">${result.chapter.content}</p>
+                        <div style="margin-top: 0.25rem;">
+                            <span style="background: #dbeafe; color: #1d4ed8; padding: 0.125rem 0.5rem; border-radius: 12px; font-size: 0.7rem; text-transform: capitalize;">
+                                ${getCategoryLabel(result.chapter.category)}
+                            </span>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Ajouter les événements de clic aux résultats
+                document.querySelectorAll('.search-result-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        const target = this.getAttribute('data-target');
+                        const element = document.getElementById(target);
+                        if (element) {
+                            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            element.style.boxShadow = '0 0 20px rgba(59, 130, 246, 0.3)';
+                            setTimeout(() => {
+                                element.style.boxShadow = '';
+                            }, 2000);
+                        }
+                    });
+
+                    item.addEventListener('mouseenter', function() {
+                        this.style.backgroundColor = '#f8f9fa';
+                        this.style.borderColor = '#3b82f6';
+                    });
+
+                    item.addEventListener('mouseleave', function() {
+                        this.style.backgroundColor = 'white';
+                        this.style.borderColor = '#e5e7eb';
+                    });
+                });
+
+                searchResults.style.display = 'block';
+            } else {
+                resultsContainer.innerHTML = '<p style="color: #666; font-style: italic;">Aucun résultat trouvé pour "' + searchTerm + '"</p>';
+                searchResults.style.display = 'block';
+            }
+        });
+
+        // Fonction de calcul de pertinence
+        function calculateRelevanceScore(chapter, searchTerm) {
+            let score = 0;
+            const terms = searchTerm.split(' ');
+            
+            terms.forEach(term => {
+                // Recherche dans le titre (poids 3)
+                if (chapter.title.toLowerCase().includes(term)) {
+                    score += 3;
+                }
+                
+                // Recherche dans le contenu (poids 2)
+                if (chapter.content.toLowerCase().includes(term)) {
+                    score += 2;
+                }
+                
+                // Recherche dans les mots-clés (poids 1)
+                chapter.keywords.forEach(keyword => {
+                    if (keyword.toLowerCase().includes(term)) {
+                        score += 1;
+                    }
+                });
+            });
+            
+            return score;
+        }
+
+        // Fonction pour obtenir le label de catégorie
+        function getCategoryLabel(category) {
+            const labels = {
+                'generalites': 'Généralités',
+                'reglementation': 'Réglementation',
+                'classification': 'Classification',
+                'construction': 'Construction',
+                'exploitation': 'Exploitation',
+                'evacuation': 'Évacuation',
+                'equipements': 'Équipements'
+            };
+            return labels[category] || category;
+        }
+
+        // Bouton "Tout développer"
+        document.getElementById('expandAll').addEventListener('click', function() {
+            const chapters = document.querySelectorAll('.chapter');
+            const isExpanded = this.textContent.includes('Tout développer');
+            
+            chapters.forEach(chapter => {
+                const content = chapter.querySelector('.chapter-content');
+                if (isExpanded) {
+                    content.style.display = 'block';
+                    chapter.style.backgroundColor = '#f8f9fa';
+                } else {
+                    content.style.display = 'none';
+                    chapter.style.backgroundColor = '#ffffff';
+                }
+            });
+            
+            this.innerHTML = isExpanded ? 
+                '<i class="fas fa-compress-alt"></i> Tout réduire' : 
+                '<i class="fas fa-expand-alt"></i> Tout développer';
+        });
+
+        // Initialisation : masquer le contenu des chapitres par défaut
+        document.addEventListener('DOMContentLoaded', function() {
+            const chapters = document.querySelectorAll('.chapter');
+            chapters.forEach(chapter => {
+                const content = chapter.querySelector('.chapter-content');
+                content.style.display = 'none';
+                chapter.style.backgroundColor = '#ffffff';
+                chapter.style.cursor = 'pointer';
+                
+                // Clic sur le chapitre pour développer/réduire
+                chapter.addEventListener('click', function(e) {
+                    if (e.target.tagName !== 'A' && e.target.tagName !== 'BUTTON') {
+                        const content = this.querySelector('.chapter-content');
+                        const isVisible = content.style.display === 'block';
+                        
+                        content.style.display = isVisible ? 'none' : 'block';
+                        this.style.backgroundColor = isVisible ? '#ffffff' : '#f8f9fa';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

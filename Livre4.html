@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livre 4 - Exploitation et maintenance | Sécurité Incendie</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header { background: linear-gradient(135deg, #1d4ed8, #3b82f6); color: white; padding: 2rem 0; text-align: center; }
+        .book-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .book-header .subtitle { font-size: 1.2rem; opacity: 0.9; }
+        .book-meta { background: white; padding: 1rem; border-radius: 10px; margin: 1rem auto; max-width: 600px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .meta-item { text-align: center; }
+        .meta-item i { color: #3b82f6; margin-right: 0.5rem; }
+        .nav-breadcrumb { background: white; padding: 1rem; margin: 1rem 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .nav-breadcrumb a { color: #3b82f6; text-decoration: none; }
+        .nav-breadcrumb a:hover { text-decoration: underline; }
+        .content { background: white; padding: 2rem; margin: 1rem 0; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .chapter { margin-bottom: 2rem; padding: 1.5rem; border-left: 4px solid #3b82f6; background: #f8f9fa; border-radius: 0 8px 8px 0; }
+        .chapter h3 { color: #1d4ed8; margin-bottom: 1rem; font-size: 1.3rem; }
+        .chapter-content { margin-left: 1rem; }
+        .chapter-content h4 { color: #374151; margin: 1rem 0 0.5rem 0; }
+        .chapter-content p { margin-bottom: 0.8rem; }
+        .chapter-content ul { margin: 0.8rem 0; padding-left: 1.5rem; }
+        .chapter-content li { margin-bottom: 0.5rem; }
+        .highlight-box { background: #dbeafe; border: 1px solid #3b82f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .highlight-box h4 { color: #1d4ed8; margin-bottom: 0.5rem; }
+        .prerequisites { background: #f0f7ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .prerequisites h4 { color: #1d4ed8; margin-bottom: 0.5rem; }
+        .objectives { background: #f0f7ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .objectives h4 { color: #1d4ed8; margin-bottom: 0.5rem; }
+        .back-button { display: inline-block; background: #3b82f6; color: white; padding: 0.75rem 1.5rem; text-decoration: none; border-radius: 25px; margin: 1rem 0; transition: all 0.3s ease; }
+        .back-button:hover { background: #1d4ed8; transform: translateY(-2px); }
+        .progress-bar { background: #e5e7eb; height: 8px; border-radius: 4px; margin: 1rem 0; }
+        .progress-fill { background: linear-gradient(90deg, #3b82f6, #1d4ed8); height: 100%; border-radius: 4px; width: 57.1%; }
+        .info-box { background: #dbeafe; border: 1px solid #3b82f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .info-box h4 { color: #1d4ed8; margin-bottom: 0.5rem; }
+        @media (max-width: 768px) { .book-header h1 { font-size: 2rem; } .meta-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="book-header">
+                <h1><i class="fas fa-tools"></i> Livre 4 - Exploitation et maintenance</h1>
+                <p class="subtitle">Maintenance préventive et exploitation des SSI</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="nav-breadcrumb">
+            <a href="index.html"><i class="fas fa-home"></i> Accueil</a> > 
+            <a href="index.html#formations">Formations</a> > 
+            <span>Livre 4 - Exploitation et maintenance</span>
+        </div>
+
+        <div class="book-meta">
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <strong>Niveau :</strong> Intermédiaire
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-clock"></i>
+                    <strong>Durée :</strong> 45 heures
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-calendar"></i>
+                    <strong>Mise à jour :</strong> Janvier 2025
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-list"></i>
+                    <strong>Chapitres :</strong> 5 chapitres
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p style="text-align: center; margin-top: 0.5rem; color: #666;">Progression : 4/7 livres</p>
+        </div>
+
+        <div class="objectives">
+            <h4><i class="fas fa-target"></i> Objectifs d'apprentissage</h4>
+            <p>Maîtriser la maintenance préventive des installations de sécurité incendie, les vérifications périodiques, les interventions d'urgence et la formation du personnel.</p>
+        </div>
+
+        <div class="prerequisites">
+            <h4><i class="fas fa-exclamation-triangle"></i> Prérequis</h4>
+            <p>Livre 2 validé. Notions de base en électricité et en maintenance industrielle recommandées.</p>
+        </div>
+
+        <div class="content">
+            <h2><i class="fas fa-list-ol"></i> Table des matières</h2>
+            
+            <!-- Sommaire interactif avec filtres -->
+            <div class="table-of-contents" style="background: #f8f9fa; border: 2px solid #e5e7eb; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0;">
+                <div class="toc-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                    <h3 style="color: #059669; margin: 0;"><i class="fas fa-search"></i> Navigation rapide</h3>
+                    <div class="search-controls" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <input type="text" id="tocSearch" placeholder="Rechercher dans le contenu..." 
+                               style="padding: 0.5rem 1rem; border: 2px solid #d1d5db; border-radius: 20px; font-size: 0.9rem; min-width: 200px;">
+                        <select id="tocFilter" style="padding: 0.5rem 1rem; border: 2px solid #d1d5db; border-radius: 8px; font-size: 0.9rem;">
+                            <option value="all">Tous les chapitres</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="verifications">Vérifications</option>
+                            <option value="interventions">Interventions</option>
+                            <option value="documentation">Documentation</option>
+                            <option value="formation">Formation</option>
+                        </select>
+                        <button id="expandAll" style="padding: 0.5rem 1rem; background: #10b981; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 0.9rem;">
+                            <i class="fas fa-expand-alt"></i> Tout développer
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="toc-summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="toc-item" data-category="maintenance" data-target="chapter-4-1" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #10b981; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #059669; margin-bottom: 0.5rem; font-size: 1rem;">4.1 - Maintenance préventive</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Planification, maintenance détecteurs et systèmes d'alarme</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Planification</span> <span>• Détecteurs</span> <span>• Alarmes</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="verifications" data-target="chapter-4-2" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #3b82f6; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #1d4ed8; margin-bottom: 0.5rem; font-size: 1rem;">4.2 - Vérifications périodiques</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Vérifications réglementaires, essais et rapports</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Réglementaires</span> <span>• Essais</span> <span>• Rapports</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="interventions" data-target="chapter-4-3" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #ef4444; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #dc2626; margin-bottom: 0.5rem; font-size: 1rem;">4.3 - Interventions d'urgence</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Dépannage, alarmes intempestives et mise en sécurité</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Dépannage</span> <span>• Alarmes</span> <span>• Sécurité</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="documentation" data-target="chapter-4-4" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #f59e0b; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #d97706; margin-bottom: 0.5rem; font-size: 1rem;">4.4 - Documentation technique</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Registre de sécurité, plans et consignes</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Registre</span> <span>• Plans</span> <span>• Consignes</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="formation" data-target="chapter-4-5" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #8b5cf6; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #7c3aed; margin-bottom: 0.5rem; font-size: 1rem;">4.5 - Formation du personnel</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Formation exploitants, utilisateurs et techniciens</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Exploitants</span> <span>• Utilisateurs</span> <span>• Techniciens</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="search-results" id="searchResults" style="display: none; background: white; border-radius: 8px; padding: 1rem; margin-top: 1rem;">
+                    <h4 style="color: #059669; margin-bottom: 1rem;"><i class="fas fa-search"></i> Résultats de recherche</h4>
+                    <div id="resultsContainer"></div>
+                </div>
+            </div>
+            
+            <div class="chapter" id="chapter-4-1">
+                <h3>Chapitre 4.1 - Maintenance préventive</h3>
+                <div class="chapter-content">
+                    <h4>4.1.1 Planification de la maintenance</h4>
+                    <p>Élaboration des plans de maintenance, programmation des interventions, gestion des ressources, optimisation des coûts.</p>
+                    
+                    <h4>4.1.2 Maintenance des détecteurs</h4>
+                    <p>Nettoyage, étalonnage, remplacement, tests de fonctionnement, maintenance des détecteurs linéaires.</p>
+                    
+                    <h4>4.1.3 Maintenance des systèmes d'alarme</h4>
+                    <p>Vérification des centrales, test des sirènes, contrôle des alimentations, maintenance des organes de signalisation.</p>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-calendar-check"></i> Planning de maintenance</h4>
+                        <p>La maintenance préventive doit être planifiée selon les fréquences définies par les normes et le fabricant.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-4-2">
+                <h3>Chapitre 4.2 - Vérifications périodiques</h3>
+                <div class="chapter-content">
+                    <h4>4.2.1 Vérifications réglementaires</h4>
+                    <p>Vérifications mensuelles, trimestrielles, semestrielles et annuelles selon les textes réglementaires.</p>
+                    
+                    <h4>4.2.2 Essais et contrôles</h4>
+                    <p>Essais de fonctionnement, contrôles de performance, mesures électriques, tests d'évacuation.</p>
+                    
+                    <h4>4.2.3 Rapports de vérification</h4>
+                    <p>Rédaction des rapports, constats de non-conformité, prescriptions de mise en conformité, archivage.</p>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-4-3">
+                <h3>Chapitre 4.3 - Interventions d'urgence</h3>
+                <div class="chapter-content">
+                    <h4>4.3.1 Dépannage et réparation</h4>
+                    <p>Diagnostic des pannes, interventions d'urgence, remplacement de composants, remise en service.</p>
+                    
+                    <h4>4.3.2 Gestion des alarmes intempestives</h4>
+                    <p>Identification des causes, procédures de résolution, prévention des récidives, communication.</p>
+                    
+                    <h4>4.3.3 Mise en sécurité temporaire</h4>
+                    <p>Mesures de sécurité en cas de panne, surveillance renforcée, remplacement temporaire, communication aux usagers.</p>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-4-4">
+                <h3>Chapitre 4.4 - Documentation technique</h3>
+                <div class="chapter-content">
+                    <h4>4.4.1 Registre de sécurité</h4>
+                    <p>Tenue du registre, informations à consigner, mise à jour, conservation, contrôle par les autorités.</p>
+                    
+                    <h4>4.4.2 Plans et schémas</h4>
+                    <p>Plans d'implantation, schémas électriques, plans d'évacuation, mise à jour, diffusion.</p>
+                    
+                    <h4>4.4.3 Consignes et procédures</h4>
+                    <p>Consignes d'exploitation, procédures d'urgence, formation du personnel, affichage réglementaire.</p>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-4-5">
+                <h3>Chapitre 4.5 - Formation du personnel</h3>
+                <div class="chapter-content">
+                    <h4>4.5.1 Formation des exploitants</h4>
+                    <p>Formation initiale, formation continue, recyclage, évaluation des compétences, certification.</p>
+                    
+                    <h4>4.5.2 Formation des utilisateurs</h4>
+                    <p>Sensibilisation à la sécurité, consignes d'évacuation, utilisation des moyens d'extinction, exercices d'évacuation.</p>
+                    
+                    <h4>4.5.3 Formation des techniciens</h4>
+                    <p>Formation technique spécialisée, habilitation électrique, sécurité du travail, normes et réglementation.</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4><i class="fas fa-clipboard-list"></i> Outils pratiques</h4>
+                <p>Ce livre inclut des modèles de documents, des check-lists de vérification et des procédures types.</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 2rem 0;">
+            <a href="Livre3.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Livre 3 - Conception et conformité
+            </a>
+            <a href="index.html#formations" class="back-button" style="background: #6b7280; margin: 0 1rem;">
+                <i class="fas fa-home"></i> Retour aux formations
+            </a>
+            <a href="Livre5.html" class="back-button" style="background: #10b981;">
+                <i class="fas fa-arrow-right"></i> Livre 5 - Gestion des risques
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Données des chapitres pour la recherche et le filtrage
+        const chaptersData = {
+            'chapter-4-1': {
+                title: '4.1 - Maintenance préventive',
+                category: 'maintenance',
+                keywords: ['maintenance', 'préventive', 'planification', 'plans', 'programmation', 'interventions', 'gestion', 'ressources', 'optimisation', 'coûts', 'détecteurs', 'nettoyage', 'étalonnage', 'remplacement', 'tests', 'fonctionnement', 'linéaires', 'alarme', 'centrales', 'sirènes', 'alimentations', 'signalisation'],
+                content: 'Planification maintenance programmation interventions gestion ressources, détecteurs nettoyage étalonnage tests, systèmes alarme centrales sirènes alimentations'
+            },
+            'chapter-4-2': {
+                title: '4.2 - Vérifications périodiques',
+                category: 'verifications',
+                keywords: ['vérifications', 'périodiques', 'réglementaires', 'mensuelles', 'trimestrielles', 'semestrielles', 'annuelles', 'textes', 'essais', 'contrôles', 'fonctionnement', 'performance', 'mesures', 'électriques', 'évacuation', 'rapports', 'rédaction', 'constats', 'non-conformité', 'prescriptions', 'archivage'],
+                content: 'Vérifications réglementaires mensuelles trimestrielles annuelles, essais contrôles performance mesures électriques, rapports constats non-conformité prescriptions'
+            },
+            'chapter-4-3': {
+                title: '4.3 - Interventions d\'urgence',
+                category: 'interventions',
+                keywords: ['interventions', 'urgence', 'dépannage', 'réparation', 'diagnostic', 'pannes', 'remplacement', 'composants', 'remise', 'service', 'alarmes', 'intempestives', 'identification', 'causes', 'procédures', 'résolution', 'prévention', 'récidives', 'communication', 'sécurité', 'temporaire', 'surveillance', 'renforcée', 'usagers'],
+                content: 'Dépannage réparation diagnostic pannes remplacement composants, alarmes intempestives identification causes procédures, sécurité temporaire surveillance communication'
+            },
+            'chapter-4-4': {
+                title: '4.4 - Documentation technique',
+                category: 'documentation',
+                keywords: ['documentation', 'technique', 'registre', 'sécurité', 'tenue', 'informations', 'consigner', 'mise', 'jour', 'conservation', 'contrôle', 'autorités', 'plans', 'schémas', 'implantation', 'électriques', 'évacuation', 'diffusion', 'consignes', 'procédures', 'exploitation', 'urgence', 'formation', 'personnel', 'affichage', 'réglementaire'],
+                content: 'Registre sécurité tenue informations conservation contrôle autorités, plans schémas implantation électriques évacuation, consignes procédures exploitation formation affichage'
+            },
+            'chapter-4-5': {
+                title: '4.5 - Formation du personnel',
+                category: 'formation',
+                keywords: ['formation', 'personnel', 'exploitants', 'initiale', 'continue', 'recyclage', 'évaluation', 'compétences', 'certification', 'utilisateurs', 'sensibilisation', 'sécurité', 'consignes', 'évacuation', 'utilisation', 'moyens', 'extinction', 'exercices', 'techniciens', 'technique', 'spécialisée', 'habilitation', 'électrique', 'travail', 'normes', 'réglementation'],
+                content: 'Formation exploitants initiale continue recyclage évaluation compétences certification, utilisateurs sensibilisation consignes évacuation extinction exercices, techniciens spécialisée habilitation électrique normes'
+            }
+        };
+
+        // Navigation vers les chapitres
+        document.querySelectorAll('.toc-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const target = this.getAttribute('data-target');
+                const element = document.getElementById(target);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Effet de surbrillance
+                    element.style.boxShadow = '0 0 20px rgba(16, 185, 129, 0.3)';
+                    setTimeout(() => {
+                        element.style.boxShadow = '';
+                    }, 2000);
+                }
+            });
+
+            // Effet hover
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+                this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            });
+
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '';
+            });
+        });
+
+        // Fonction de recherche avec scoring de pertinence
+        function searchChapters(query) {
+            if (!query.trim()) {
+                document.getElementById('searchResults').style.display = 'none';
+                document.querySelector('.toc-summary').style.display = 'grid';
+                return;
+            }
+
+            const results = [];
+            const searchTerms = query.toLowerCase().split(' ').filter(term => term.length > 2);
+
+            Object.entries(chaptersData).forEach(([id, data]) => {
+                let score = 0;
+                const searchableText = (data.title + ' ' + data.content + ' ' + data.keywords.join(' ')).toLowerCase();
+
+                searchTerms.forEach(term => {
+                    // Score pour titre (poids 3)
+                    if (data.title.toLowerCase().includes(term)) score += 3;
+                    // Score pour mots-clés (poids 2)
+                    if (data.keywords.some(keyword => keyword.toLowerCase().includes(term))) score += 2;
+                    // Score pour contenu (poids 1)
+                    if (data.content.toLowerCase().includes(term)) score += 1;
+                });
+
+                if (score > 0) {
+                    results.push({ id, data, score });
+                }
+            });
+
+            results.sort((a, b) => b.score - a.score);
+            displaySearchResults(results, query);
+        }
+
+        // Affichage des résultats de recherche
+        function displaySearchResults(results, query) {
+            const resultsContainer = document.getElementById('resultsContainer');
+            const searchResults = document.getElementById('searchResults');
+
+            if (results.length === 0) {
+                resultsContainer.innerHTML = '<p style="color: #666; font-style: italic;">Aucun résultat trouvé pour "' + query + '"</p>';
+            } else {
+                let html = '';
+                results.forEach(result => {
+                    const categoryColors = {
+                        'maintenance': '#10b981',
+                        'verifications': '#3b82f6',
+                        'interventions': '#ef4444',
+                        'documentation': '#f59e0b',
+                        'formation': '#8b5cf6'
+                    };
+                    const color = categoryColors[result.data.category] || '#6b7280';
+                    
+                    html += `
+                        <div class="search-result-item" data-target="${result.id}" style="
+                            background: white; 
+                            border-left: 4px solid ${color}; 
+                            padding: 1rem; 
+                            margin-bottom: 0.5rem; 
+                            border-radius: 0 8px 8px 0; 
+                            cursor: pointer;
+                            transition: all 0.3s ease;
+                        ">
+                            <h5 style="color: ${color}; margin-bottom: 0.5rem; font-size: 0.95rem;">${result.data.title}</h5>
+                            <p style="font-size: 0.85rem; color: #666; margin: 0;">${result.data.content}</p>
+                            <div style="margin-top: 0.5rem; font-size: 0.75rem; color: #888;">Score de pertinence: ${result.score}</div>
+                        </div>
+                    `;
+                });
+                resultsContainer.innerHTML = html;
+
+                // Ajouter les événements de clic aux résultats
+                document.querySelectorAll('.search-result-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        const target = this.getAttribute('data-target');
+                        const element = document.getElementById(target);
+                        if (element) {
+                            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            element.style.boxShadow = '0 0 20px rgba(16, 185, 129, 0.3)';
+                            setTimeout(() => { element.style.boxShadow = ''; }, 2000);
+                        }
+                    });
+
+                    item.addEventListener('mouseenter', function() {
+                        this.style.backgroundColor = '#f8f9fa';
+                        this.style.transform = 'translateX(5px)';
+                    });
+
+                    item.addEventListener('mouseleave', function() {
+                        this.style.backgroundColor = 'white';
+                        this.style.transform = 'translateX(0)';
+                    });
+                });
+            }
+
+            document.querySelector('.toc-summary').style.display = 'none';
+            searchResults.style.display = 'block';
+        }
+
+        // Filtrage par catégorie
+        function filterByCategory(category) {
+            const items = document.querySelectorAll('.toc-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Expand/Collapse all chapters
+        let allExpanded = false;
+        function toggleAllChapters() {
+            const chapters = document.querySelectorAll('.chapter');
+            const button = document.getElementById('expandAll');
+            
+            chapters.forEach(chapter => {
+                const content = chapter.querySelector('.chapter-content');
+                if (content) {
+                    if (allExpanded) {
+                        content.style.display = 'none';
+                        chapter.style.cursor = 'pointer';
+                    } else {
+                        content.style.display = 'block';
+                        chapter.style.cursor = 'default';
+                    }
+                }
+            });
+            
+            allExpanded = !allExpanded;
+            button.innerHTML = allExpanded ? 
+                '<i class="fas fa-compress-alt"></i> Tout réduire' : 
+                '<i class="fas fa-expand-alt"></i> Tout développer';
+        }
+
+        // Event listeners
+        document.getElementById('tocSearch').addEventListener('input', function() {
+            searchChapters(this.value);
+        });
+
+        document.getElementById('tocFilter').addEventListener('change', function() {
+            filterByCategory(this.value);
+            // Réinitialiser la recherche lors du changement de filtre
+            document.getElementById('tocSearch').value = '';
+            document.getElementById('searchResults').style.display = 'none';
+            document.querySelector('.toc-summary').style.display = 'grid';
+        });
+
+        document.getElementById('expandAll').addEventListener('click', toggleAllChapters);
+
+        // Rendre les chapitres cliquables pour expand/collapse individuel
+        document.querySelectorAll('.chapter h3').forEach(header => {
+            header.style.cursor = 'pointer';
+            header.addEventListener('click', function() {
+                const content = this.parentElement.querySelector('.chapter-content');
+                if (content) {
+                    if (content.style.display === 'none') {
+                        content.style.display = 'block';
+                        this.innerHTML = this.innerHTML.replace('▶', '▼');
+                    } else {
+                        content.style.display = 'none';
+                        this.innerHTML = this.innerHTML.replace('▼', '▶');
+                        if (!this.innerHTML.includes('▶')) {
+                            this.innerHTML = '▶ ' + this.innerHTML;
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livre 2 - Thématiques avancées | Sécurité Incendie</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; padding: 2rem 0; text-align: center; }
+        .book-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .book-header .subtitle { font-size: 1.2rem; opacity: 0.9; }
+        .book-meta { background: white; padding: 1rem; border-radius: 10px; margin: 1rem auto; max-width: 600px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .meta-item { text-align: center; }
+        .meta-item i { color: #3b82f6; margin-right: 0.5rem; }
+        .nav-breadcrumb { background: white; padding: 1rem; margin: 1rem 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .nav-breadcrumb a { color: #3b82f6; text-decoration: none; }
+        .nav-breadcrumb a:hover { text-decoration: underline; }
+        .content { background: white; padding: 2rem; margin: 1rem 0; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .chapter { margin-bottom: 2rem; padding: 1.5rem; border-left: 4px solid #3b82f6; background: #f8f9fa; border-radius: 0 8px 8px 0; }
+        .chapter h3 { color: #1d4ed8; margin-bottom: 1rem; font-size: 1.3rem; }
+        .chapter-content { margin-left: 1rem; }
+        .chapter-content h4 { color: #374151; margin: 1rem 0 0.5rem 0; }
+        .chapter-content p { margin-bottom: 0.8rem; }
+        .chapter-content ul { margin: 0.8rem 0; padding-left: 1.5rem; }
+        .chapter-content li { margin-bottom: 0.5rem; }
+        .highlight-box { background: #dbeafe; border: 1px solid #3b82f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .highlight-box h4 { color: #1d4ed8; margin-bottom: 0.5rem; }
+        .prerequisites { background: #f0f7ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .prerequisites h4 { color: #1d4ed8; margin-bottom: 0.5rem; }
+        .objectives { background: #f0f7ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .objectives h4 { color: #1d4ed8; margin-bottom: 0.5rem; }
+        .back-button { display: inline-block; background: #3b82f6; color: white; padding: 0.75rem 1.5rem; text-decoration: none; border-radius: 25px; margin: 1rem 0; transition: all 0.3s ease; }
+        .back-button:hover { background: #1d4ed8; transform: translateY(-2px); }
+        .progress-bar { background: #e5e7eb; height: 8px; border-radius: 4px; margin: 1rem 0; }
+        .progress-fill { background: linear-gradient(90deg, #3b82f6, #1d4ed8); height: 100%; border-radius: 4px; width: 28.6%; }
+        .warning-box { background: #f0f7ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .warning-box h4 { color: #1d4ed8; margin-bottom: 0.5rem; }
+        @media (max-width: 768px) { .book-header h1 { font-size: 2rem; } .meta-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="book-header">
+                <h1><i class="fas fa-book"></i> Livre 2 - Construction</h1>
+                <p class="subtitle">Règles de construction et aménagement des bâtiments</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="nav-breadcrumb">
+            <a href="index.html"><i class="fas fa-home"></i> Accueil</a> > 
+            <a href="index.html#formations">Formations</a> > 
+            <span>Livre 2 - Thématiques avancées</span>
+        </div>
+
+        <div class="book-meta">
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <strong>Niveau :</strong> Intermédiaire
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-clock"></i>
+                    <strong>Durée :</strong> 45 heures
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-calendar"></i>
+                    <strong>Mise à jour :</strong> Janvier 2025
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-list"></i>
+                    <strong>Chapitres :</strong> 12 chapitres
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p style="text-align: center; margin-top: 0.5rem; color: #666;">Progression : 2/7 livres</p>
+        </div>
+
+        <div class="objectives">
+            <h4><i class="fas fa-target"></i> Objectifs d'apprentissage</h4>
+            <p>Maîtriser les règles de construction des ERP, comprendre les exigences de résistance et réaction au feu, et connaître les dispositions constructives de sécurité.</p>
+        </div>
+
+        <div class="prerequisites">
+            <h4><i class="fas fa-exclamation-triangle"></i> Prérequis</h4>
+            <p>Livre 1 validé. Notions de base en construction et matériaux recommandées.</p>
+        </div>
+
+        <div class="content">
+            <h2><i class="fas fa-list-ol"></i> Table des matières</h2>
+            
+            <!-- Sommaire interactif avec filtres -->
+            <div class="table-of-contents" style="background: #f8f9fa; border: 2px solid #e5e7eb; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0;">
+                <div class="toc-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                    <h3 style="color: #1d4ed8; margin: 0;"><i class="fas fa-search"></i> Navigation rapide</h3>
+                    <div class="search-controls" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <input type="text" id="tocSearch" placeholder="Rechercher dans le contenu..." 
+                               style="padding: 0.5rem 1rem; border: 2px solid #d1d5db; border-radius: 20px; font-size: 0.9rem; min-width: 200px;">
+                        <select id="tocFilter" style="padding: 0.5rem 1rem; border: 2px solid #d1d5db; border-radius: 8px; font-size: 0.9rem;">
+                            <option value="all">Tous les chapitres</option>
+                            <option value="systemes">Systèmes SSI</option>
+                            <option value="detection">Détection</option>
+                            <option value="alarme">Alarme & Évacuation</option>
+                            <option value="desenfumage">Désenfumage</option>
+                            <option value="extinction">Extinction</option>
+                        </select>
+                        <button id="expandAll" style="padding: 0.5rem 1rem; background: #3b82f6; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 0.9rem;">
+                            <i class="fas fa-expand-alt"></i> Tout développer
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="toc-summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="toc-item" data-category="systemes" data-target="chapter-2-1" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #3b82f6; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #1d4ed8; margin-bottom: 0.5rem; font-size: 1rem;">2.1 - Systèmes de sécurité incendie (SSI)</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Architecture, classification et dimensionnement des SSI</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Architecture</span> <span>• Classification</span> <span>• Conception</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="detection" data-target="chapter-2-2" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #10b981; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #059669; margin-bottom: 0.5rem; font-size: 1rem;">2.2 - Détection incendie</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Types de détecteurs, implantation et maintenance</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Types détecteurs</span> <span>• Implantation</span> <span>• Détection linéaire</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="alarme" data-target="chapter-2-3" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #f59e0b; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #d97706; margin-bottom: 0.5rem; font-size: 1rem;">2.3 - Alarme et évacuation</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Systèmes d'alarme, signalisation et gestion des flux</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Systèmes alarme</span> <span>• Signalisation</span> <span>• Gestion flux</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="desenfumage" data-target="chapter-2-4" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #ef4444; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #dc2626; margin-bottom: 0.5rem; font-size: 1rem;">2.4 - Désenfumage</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Principes, systèmes mécaniques et désenfumage escaliers</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Principes</span> <span>• Systèmes mécaniques</span> <span>• Escaliers</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="extinction" data-target="chapter-2-5" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #8b5cf6; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #7c3aed; margin-bottom: 0.5rem; font-size: 1rem;">2.5 - Extinction automatique</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Sprinklers, gaz inertes, mousse et eau</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Sprinklers</span> <span>• Gaz inertes</span> <span>• Mousse & eau</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="search-results" id="searchResults" style="display: none; background: white; border-radius: 8px; padding: 1rem; margin-top: 1rem;">
+                    <h4 style="color: #1d4ed8; margin-bottom: 1rem;"><i class="fas fa-search"></i> Résultats de recherche</h4>
+                    <div id="resultsContainer"></div>
+                </div>
+            </div>
+            
+            <div class="chapter" id="chapter-co-1">
+                <h3>Chapitre CO 1 - Résistance au feu</h3>
+                <div class="chapter-content">
+                    <h4>CO 1.1 - Définitions et principes</h4>
+                    <p>La résistance au feu caractérise le temps pendant lequel un élément de construction peut jouer le rôle qui lui est dévolu malgré l'action d'un incendie.</p>
+                    
+                    <h4>CO 1.2 - Classification des éléments</h4>
+                    <p>Éléments porteurs (R), éléments séparatifs (E), éléments coupe-feu (EI). Durées : 1/4 h, 1/2 h, 1 h, 1 h 30, 2 h, 3 h, 6 h.</p>
+                    
+                    <h4>CO 1.3 - Justification de la résistance au feu</h4>
+                    <p>Essais normalisés, calculs selon Eurocodes, marquage CE, procès-verbaux d'essais, avis techniques.</p>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-fire"></i> Point important</h4>
+                        <p>La résistance au feu des éléments porteurs doit être au moins égale à celle exigée pour les éléments séparatifs qu'ils supportent.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-co-2">
+                <h3>Chapitre CO 2 - Réaction au feu</h3>
+                <div class="chapter-content">
+                    <h4>CO 2.1 - Classification des matériaux</h4>
+                    <p>Classement européen : A1, A2, B, C, D, E, F avec indices s (fumées) et d (gouttelettes). Ancien classement français : M0 à M4.</p>
+                    
+                    <h4>CO 2.2 - Exigences par local</h4>
+                    <p>Revêtements muraux, sols, plafonds selon le type de local et la catégorie d'établissement. Dispositions particulières pour les dégagements.</p>
+                    
+                    <h4>CO 2.3 - Justification et marquage</h4>
+                    <p>Procès-verbaux d'essais, marquage CE, étiquetage des produits, traçabilité sur chantier.</p>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-co-3">
+                <h3>Chapitre CO 3 - Structures</h3>
+                <div class="chapter-content">
+                    <h4>CO 3.1 - Stabilité au feu</h4>
+                    <p>Exigences de stabilité au feu des structures selon la hauteur du bâtiment et la catégorie d'établissement.</p>
+                    
+                    <h4>CO 3.2 - Structures en béton</h4>
+                    <p>Dimensionnement selon l'Eurocode 2, enrobage des armatures, protection complémentaire si nécessaire.</p>
+                    
+                    <h4>CO 3.3 - Structures métalliques</h4>
+                    <p>Protection par peinture intumescente, flocage, plaques de plâtre. Calculs selon l'Eurocode 3.</p>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-co-9">
+                <h3>Chapitre CO 9 - Dégagements</h3>
+                <div class="chapter-content">
+                    <h4>CO 9.1 - Définitions et principes</h4>
+                    <p>Dégagements normaux et de secours, unités de passage, largeur minimale, calcul des effectifs évacués.</p>
+                    
+                    <h4>2.2.2 Implantation et maintenance</h4>
+                    <p>Règles d'implantation selon NF S61-970, maintenance préventive, essais et vérifications, remplacement et étalonnage.</p>
+                    
+                    <h4>2.2.3 Détection linéaire</h4>
+                    <p>Câbles détecteurs, systèmes à fibre optique, applications spécifiques (tunnels, entrepôts, espaces verticaux).</p>
+                    
+                    <div class="warning-box">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Attention</h4>
+                        <p>Les détecteurs ioniques sont interdits dans les établissements recevant du public depuis 2011.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-2-3">
+                <h3>Chapitre 2.3 - Alarme et évacuation</h3>
+                <div class="chapter-content">
+                    <h4>2.3.1 Systèmes d'alarme</h4>
+                    <p>Alarme de type 4, évacuation différée, alarme générale, alarme sélective, consignes d'évacuation.</p>
+                    
+                    <h4>2.3.2 Signalisation sonore et visuelle</h4>
+                    <p>Haut-parleurs, sirènes, flashs, panneaux lumineux, signalisation d'évacuation, éclairage de sécurité.</p>
+                    
+                    <h4>2.3.3 Gestion des flux d'évacuation</h4>
+                    <p>Calculs de débit, dimensionnement des issues, gestion des files d'attente, évacuation des personnes à mobilité réduite.</p>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-2-4">
+                <h3>Chapitre 2.4 - Désenfumage</h3>
+                <div class="chapter-content">
+                    <h4>2.4.1 Principes du désenfumage</h4>
+                    <p>Mécanismes de désenfumage naturel et mécanique, calculs de débit, dimensionnement des ouvrants.</p>
+                    
+                    <h4>2.4.2 Systèmes de désenfumage mécanique</h4>
+                    <p>Ventilateurs, gaines, clapets, commandes automatiques et manuelles, maintenance.</p>
+                    
+                    <h4>2.4.3 Désenfumage des escaliers</h4>
+                    <p>Protection des escaliers, surpression, dépressurisation, applications dans les IGH et ERP.</p>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-2-5">
+                <h3>Chapitre 2.5 - Extinction automatique</h3>
+                <div class="chapter-content">
+                    <h4>2.5.1 Sprinklers</h4>
+                    <p>Systèmes sprinklers, calculs hydrauliques, implantation, maintenance, normes NF EN 12845.</p>
+                    
+                    <h4>2.5.2 Gaz inertes et agents chimiques</h4>
+                    <p>CO2, gaz inertes, agents chimiques, applications, sécurité du personnel, maintenance.</p>
+                    
+                    <h4>2.5.3 Mousse et eau</h4>
+                    <p>Systèmes à mousse, robinets d'incendie armés, colonnes sèches et humides, applications industrielles.</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4><i class="fas fa-tools"></i> Applications pratiques</h4>
+                <p>Chaque chapitre inclut des études de cas réels et des exercices pratiques de dimensionnement et d'implantation.</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 2rem 0;">
+            <a href="Livre1.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Livre 1 - Connaissances de base
+            </a>
+            <a href="index.html#formations" class="back-button" style="background: #6b7280; margin: 0 1rem;">
+                <i class="fas fa-home"></i> Retour aux formations
+            </a>
+            <a href="Livre3.html" class="back-button" style="background: #10b981;">
+                <i class="fas fa-arrow-right"></i> Livre 3 - Conception et conformité
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Données des chapitres pour la recherche et le filtrage
+        const chaptersData = {
+            'chapter-2-1': {
+                title: '2.1 - Systèmes de sécurité incendie (SSI)',
+                category: 'systemes',
+                keywords: ['SSI', 'centrale', 'détection', 'déclencheurs', 'signalisation', 'alimentation', 'classification', 'catégorie', 'NF S61-970', 'conception', 'dimensionnement', 'zones', 'câblage', 'ERP'],
+                content: 'Architecture des SSI, classification A B C D E, conception et dimensionnement, zones de détection, implantation détecteurs, alimentations sécurité'
+            },
+            'chapter-2-2': {
+                title: '2.2 - Détection incendie',
+                category: 'detection',
+                keywords: ['détecteurs', 'fumée', 'optiques', 'ioniques', 'chaleur', 'thermostatiques', 'thermovélocimétriques', 'flamme', 'multi-critères', 'implantation', 'maintenance', 'linéaire', 'câbles', 'fibre optique'],
+                content: 'Types de détecteurs fumée chaleur flamme, implantation maintenance, détection linéaire câbles fibre optique, tunnels entrepôts'
+            },
+            'chapter-2-3': {
+                title: '2.3 - Alarme et évacuation',
+                category: 'alarme',
+                keywords: ['alarme', 'évacuation', 'type 4', 'différée', 'générale', 'sélective', 'consignes', 'signalisation', 'sonore', 'visuelle', 'haut-parleurs', 'sirènes', 'flashs', 'panneaux', 'éclairage', 'sécurité', 'flux', 'débit', 'issues', 'mobilité réduite'],
+                content: 'Systèmes alarme type 4 évacuation différée générale sélective, signalisation sonore visuelle, gestion flux évacuation issues'
+            },
+            'chapter-2-4': {
+                title: '2.4 - Désenfumage',
+                category: 'desenfumage',
+                keywords: ['désenfumage', 'naturel', 'mécanique', 'débit', 'ouvrants', 'ventilateurs', 'gaines', 'clapets', 'commandes', 'automatiques', 'manuelles', 'escaliers', 'surpression', 'dépressurisation', 'IGH'],
+                content: 'Désenfumage naturel mécanique calculs débit ouvrants, ventilateurs gaines clapets, escaliers surpression dépressurisation IGH ERP'
+            },
+            'chapter-2-5': {
+                title: '2.5 - Extinction automatique',
+                category: 'extinction',
+                keywords: ['extinction', 'sprinklers', 'hydrauliques', 'NF EN 12845', 'gaz', 'inertes', 'CO2', 'agents', 'chimiques', 'mousse', 'eau', 'RIA', 'colonnes', 'sèches', 'humides', 'industrielles'],
+                content: 'Sprinklers calculs hydrauliques NF EN 12845, gaz inertes CO2 agents chimiques, mousse eau RIA colonnes sèches humides'
+            }
+        };
+
+        // Navigation vers les chapitres
+        document.querySelectorAll('.toc-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const target = this.getAttribute('data-target');
+                const element = document.getElementById(target);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Effet de surbrillance
+                    element.style.boxShadow = '0 0 20px rgba(59, 130, 246, 0.3)';
+                    setTimeout(() => {
+                        element.style.boxShadow = '';
+                    }, 2000);
+                }
+            });
+
+            // Effet hover
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+                this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            });
+
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '';
+            });
+        });
+
+        // Fonction de recherche avec scoring de pertinence
+        function searchChapters(query) {
+            if (!query.trim()) {
+                document.getElementById('searchResults').style.display = 'none';
+                document.querySelector('.toc-summary').style.display = 'grid';
+                return;
+            }
+
+            const results = [];
+            const searchTerms = query.toLowerCase().split(' ').filter(term => term.length > 2);
+
+            Object.entries(chaptersData).forEach(([id, data]) => {
+                let score = 0;
+                const searchableText = (data.title + ' ' + data.content + ' ' + data.keywords.join(' ')).toLowerCase();
+
+                searchTerms.forEach(term => {
+                    // Score pour titre (poids 3)
+                    if (data.title.toLowerCase().includes(term)) score += 3;
+                    // Score pour mots-clés (poids 2)
+                    if (data.keywords.some(keyword => keyword.toLowerCase().includes(term))) score += 2;
+                    // Score pour contenu (poids 1)
+                    if (data.content.toLowerCase().includes(term)) score += 1;
+                });
+
+                if (score > 0) {
+                    results.push({ id, data, score });
+                }
+            });
+
+            results.sort((a, b) => b.score - a.score);
+            displaySearchResults(results, query);
+        }
+
+        // Affichage des résultats de recherche
+        function displaySearchResults(results, query) {
+            const resultsContainer = document.getElementById('resultsContainer');
+            const searchResults = document.getElementById('searchResults');
+
+            if (results.length === 0) {
+                resultsContainer.innerHTML = '<p style="color: #666; font-style: italic;">Aucun résultat trouvé pour "' + query + '"</p>';
+            } else {
+                let html = '';
+                results.forEach(result => {
+                    const categoryColors = {
+                        'systemes': '#3b82f6',
+                        'detection': '#10b981',
+                        'alarme': '#f59e0b',
+                        'desenfumage': '#ef4444',
+                        'extinction': '#8b5cf6'
+                    };
+                    const color = categoryColors[result.data.category] || '#6b7280';
+                    
+                    html += `
+                        <div class="search-result-item" data-target="${result.id}" style="
+                            background: white; 
+                            border-left: 4px solid ${color}; 
+                            padding: 1rem; 
+                            margin-bottom: 0.5rem; 
+                            border-radius: 0 8px 8px 0; 
+                            cursor: pointer;
+                            transition: all 0.3s ease;
+                        ">
+                            <h5 style="color: ${color}; margin-bottom: 0.5rem; font-size: 0.95rem;">${result.data.title}</h5>
+                            <p style="font-size: 0.85rem; color: #666; margin: 0;">${result.data.content}</p>
+                            <div style="margin-top: 0.5rem; font-size: 0.75rem; color: #888;">Score de pertinence: ${result.score}</div>
+                        </div>
+                    `;
+                });
+                resultsContainer.innerHTML = html;
+
+                // Ajouter les événements de clic aux résultats
+                document.querySelectorAll('.search-result-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        const target = this.getAttribute('data-target');
+                        const element = document.getElementById(target);
+                        if (element) {
+                            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            element.style.boxShadow = '0 0 20px rgba(59, 130, 246, 0.3)';
+                            setTimeout(() => { element.style.boxShadow = ''; }, 2000);
+                        }
+                    });
+
+                    item.addEventListener('mouseenter', function() {
+                        this.style.backgroundColor = '#f8f9fa';
+                        this.style.transform = 'translateX(5px)';
+                    });
+
+                    item.addEventListener('mouseleave', function() {
+                        this.style.backgroundColor = 'white';
+                        this.style.transform = 'translateX(0)';
+                    });
+                });
+            }
+
+            document.querySelector('.toc-summary').style.display = 'none';
+            searchResults.style.display = 'block';
+        }
+
+        // Filtrage par catégorie
+        function filterByCategory(category) {
+            const items = document.querySelectorAll('.toc-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Expand/Collapse all chapters
+        let allExpanded = false;
+        function toggleAllChapters() {
+            const chapters = document.querySelectorAll('.chapter');
+            const button = document.getElementById('expandAll');
+            
+            chapters.forEach(chapter => {
+                const content = chapter.querySelector('.chapter-content');
+                if (content) {
+                    if (allExpanded) {
+                        content.style.display = 'none';
+                        chapter.style.cursor = 'pointer';
+                    } else {
+                        content.style.display = 'block';
+                        chapter.style.cursor = 'default';
+                    }
+                }
+            });
+            
+            allExpanded = !allExpanded;
+            button.innerHTML = allExpanded ? 
+                '<i class="fas fa-compress-alt"></i> Tout réduire' : 
+                '<i class="fas fa-expand-alt"></i> Tout développer';
+        }
+
+        // Event listeners
+        document.getElementById('tocSearch').addEventListener('input', function() {
+            searchChapters(this.value);
+        });
+
+        document.getElementById('tocFilter').addEventListener('change', function() {
+            filterByCategory(this.value);
+            // Réinitialiser la recherche lors du changement de filtre
+            document.getElementById('tocSearch').value = '';
+            document.getElementById('searchResults').style.display = 'none';
+            document.querySelector('.toc-summary').style.display = 'grid';
+        });
+
+        document.getElementById('expandAll').addEventListener('click', toggleAllChapters);
+
+        // Rendre les chapitres cliquables pour expand/collapse individuel
+        document.querySelectorAll('.chapter h3').forEach(header => {
+            header.style.cursor = 'pointer';
+            header.addEventListener('click', function() {
+                const content = this.parentElement.querySelector('.chapter-content');
+                if (content) {
+                    if (content.style.display === 'none') {
+                        content.style.display = 'block';
+                        this.innerHTML = this.innerHTML.replace('▶', '▼');
+                    } else {
+                        content.style.display = 'none';
+                        this.innerHTML = this.innerHTML.replace('▼', '▶');
+                        if (!this.innerHTML.includes('▶')) {
+                            this.innerHTML = '▶ ' + this.innerHTML;
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

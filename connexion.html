@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - SEPSI Vulgarisation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="database.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo-section i {
+            font-size: 4rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .logo-section h1 {
+            color: #1e293b;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-section p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #374151;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i.fa-envelope,
+        .input-wrapper i.fa-lock {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 45px 12px 45px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-control:focus ~ i {
+            color: #3b82f6;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #9ca3af;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: #3b82f6;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #3b82f6;
+        }
+
+        .forgot-password {
+            color: #3b82f6;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e5e7eb;
+            z-index: 1;
+        }
+
+        .divider span {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-login {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-btn {
+            padding: 10px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .social-btn:hover {
+            border-color: #3b82f6;
+            transform: translateY(-1px);
+        }
+
+        .google-btn {
+            color: #ea4335;
+        }
+
+        .microsoft-btn {
+            color: #00a1f1;
+        }
+
+        .signup-link {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .signup-link a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Modal styles */
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            color: #1d4ed8;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .modal-header p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .reset-form {
+            margin-bottom: 1rem;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .reset-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .reset-success {
+            background: #d1fae5;
+            border: 1px solid #10b981;
+            color: #065f46;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .reset-success h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border: 1px solid #0ea5e9;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+            text-align: left;
+        }
+
+        .info-box h4 {
+            color: #0c4a6e;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .info-box ul {
+            color: #0369a1;
+            margin: 0;
+            padding-left: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .info-box li {
+            margin-bottom: 0.25rem;
+        }
+
+        .back-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-home:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+            border: 1px solid #fecaca;
+        }
+
+        .success-message {
+            background: #dcfce7;
+            color: #16a34a;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 2rem 1.5rem;
+                margin: 10px;
+            }
+            
+            .logo-section h1 {
+                font-size: 1.5rem;
+            }
+            
+            .social-login {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-home">
+        <i class="fas fa-arrow-left"></i>
+        Retour à l'accueil
+    </a>
+
+    <div class="login-container">
+        <div class="logo-section">
+            <i class="fas fa-shield-alt"></i>
+            <h1>SEPSI Vulgarisation</h1>
+            <p>Connectez-vous à votre espace personnel</p>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="errorText">Email ou mot de passe incorrect</span>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i>
+            Connexion réussie ! Redirection en cours...
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Adresse email</label>
+                <div class="input-wrapper">
+                    <input type="email" id="email" class="form-control" placeholder="votre@email.com" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                    <i class="fas fa-lock"></i>
+                    <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+                </div>
+            </div>
+
+            <div class="form-options">
+                <div class="remember-me">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">Se souvenir de moi</label>
+                </div>
+                <a href="#" class="forgot-password" onclick="openForgotPasswordModal(event)">Mot de passe oublié ?</a>
+            </div>
+
+            <button type="submit" class="login-btn">
+                <i class="fas fa-sign-in-alt"></i>
+                Se connecter
+            </button>
+        </form>
+
+        <div class="divider">
+            <span>ou continuer avec</span>
+        </div>
+
+        <div class="social-login">
+            <button class="social-btn google-btn">
+                <i class="fab fa-google"></i>
+                Google
+            </button>
+            <button class="social-btn microsoft-btn">
+                <i class="fab fa-microsoft"></i>
+                Microsoft
+            </button>
+        </div>
+
+        <div class="signup-link">
+            Pas encore de compte ? <a href="#" id="signupLink">Créer un compte</a>
+        </div>
+    </div>
+
+    <!-- Modal Mot de passe oublié -->
+    <div id="forgotPasswordModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-key" style="font-size: 3rem; color: #3b82f6; margin-bottom: 1rem;"></i>
+                <h2>Mot de passe oublié ?</h2>
+                <p>Entrez votre adresse email pour recevoir un lien de réinitialisation</p>
+            </div>
+            
+            <form id="resetForm" class="reset-form">
+                <div class="form-group">
+                    <label for="resetEmail">Adresse email</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="resetEmail" class="form-control" placeholder="votre@email.com" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                </div>
+                
+                <button type="submit" class="reset-btn" id="resetBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    Envoyer le lien de réinitialisation
+                </button>
+            </form>
+            
+            <div class="reset-success" id="resetSuccess">
+                <i class="fas fa-check-circle"></i>
+                <h3>Email envoyé !</h3>
+                <p><strong>Vérifiez votre boîte de réception</strong></p>
+                <p>Si cette adresse email est associée à un compte, vous recevrez un lien de réinitialisation dans quelques minutes.</p>
+                <p><small>N'oubliez pas de vérifier vos spams si vous ne recevez rien.</small></p>
+            </div>
+
+            <div class="info-box">
+                <h4><i class="fas fa-info-circle"></i> Informations importantes</h4>
+                <ul>
+                    <li>Le lien de réinitialisation est valide pendant 24 heures</li>
+                    <li>Vérifiez votre dossier spam si vous ne recevez pas l'email</li>
+                    <li>Contactez le support si le problème persiste</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        // Form submission
+        const loginForm = document.getElementById('loginForm');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Hide previous messages
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            
+            // Validation des champs vides
+            if (!email || !password) {
+                document.getElementById('errorText').textContent = 'Veuillez remplir tous les champs';
+                errorMessage.style.display = 'block';
+                loginForm.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => {
+                    loginForm.style.animation = '';
+                }, 500);
+                return;
+            }
+
+            // Authentification avec la base de données
+            try {
+                // Vérifier que la base de données est disponible
+                if (!window.UserDatabase || !window.UserDatabase.login) {
+                    throw new Error('Service de base de données non disponible');
+                }
+                
+                const credentials = { email, password };
+                const session = window.UserDatabase.login(credentials);
+                
+                console.log('✅ Connexion réussie:', session.email);
+                
+                successMessage.style.display = 'block';
+                setTimeout(() => {
+                    window.location.href = 'index.html'; // Redirect to homepage
+                }, 2000);
+                
+            } catch (error) {
+                console.error('❌ Erreur de connexion:', error.message);
+                
+                document.getElementById('errorText').textContent = error.message;
+                errorMessage.style.display = 'block';
+                
+                // Shake animation for error
+                loginForm.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => {
+                    loginForm.style.animation = '';
+                }, 500);
+            }
+        });
+
+        // Social login buttons
+        document.querySelector('.google-btn').addEventListener('click', function() {
+            alert('Connexion Google en cours de développement');
+        });
+
+        document.querySelector('.microsoft-btn').addEventListener('click', function() {
+            alert('Connexion Microsoft en cours de développement');
+        });
+
+        // Signup link
+        document.getElementById('signupLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'inscription.html';
+        });
+
+
+        // Add shake animation for errors
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Auto-focus on email input
+        document.getElementById('email').focus();
+
+        // Fonction pour ouvrir le modal de mot de passe oublié
+        function openForgotPasswordModal(event) {
+            event.preventDefault();
+            const modal = document.getElementById('forgotPasswordModal');
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            // Focus sur le champ email du modal
+            setTimeout(() => {
+                document.getElementById('resetEmail').focus();
+            }, 100);
+        }
+
+        // Gestion du modal de récupération de mot de passe
+        const forgotPasswordModal = document.getElementById('forgotPasswordModal');
+        const closeModal = document.getElementById('closeModal');
+        const resetForm = document.getElementById('resetForm');
+        const resetSuccess = document.getElementById('resetSuccess');
+        const resetBtn = document.getElementById('resetBtn');
+
+        // Fermer le modal
+        if (closeModal) {
+            closeModal.addEventListener('click', function() {
+                forgotPasswordModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                resetForm.style.display = 'block';
+                resetSuccess.style.display = 'none';
+                resetForm.reset();
+            });
+        }
+
+        // Fermer le modal en cliquant à l'extérieur
+        window.addEventListener('click', function(e) {
+            if (e.target === forgotPasswordModal) {
+                forgotPasswordModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                resetForm.style.display = 'block';
+                resetSuccess.style.display = 'none';
+                resetForm.reset();
+            }
+        });
+
+        // Gestion du formulaire de réinitialisation
+        if (resetForm) {
+            resetForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const resetEmail = document.getElementById('resetEmail').value;
+                
+                if (!resetEmail) {
+                    alert('Veuillez entrer votre adresse email');
+                    return;
+                }
+
+                // Validation de l'email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(resetEmail)) {
+                    alert('Veuillez entrer une adresse email valide');
+                    return;
+                }
+
+                // Désactiver le bouton pendant l'envoi
+                resetBtn.disabled = true;
+                resetBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+
+                // Simulation d'envoi d'email
+                setTimeout(() => {
+                    try {
+                        // Vérifier si l'email existe dans la base de données
+                        const userExists = window.UserDatabase && window.UserDatabase.checkEmailExists(resetEmail);
+                        
+                        // Toujours afficher le message de succès pour des raisons de sécurité
+                        resetForm.style.display = 'none';
+                        resetSuccess.style.display = 'block';
+                        
+                        // Si l'email existe vraiment, on pourrait envoyer un vrai email ici
+                        if (userExists) {
+                            console.log('📧 Email de réinitialisation envoyé à:', resetEmail);
+                        }
+                        
+                    } catch (error) {
+                        console.error('Erreur lors de la vérification de l\'email:', error);
+                        // Toujours afficher le succès pour la sécurité
+                        resetForm.style.display = 'none';
+                        resetSuccess.style.display = 'block';
+                    }
+                    
+                    // Réactiver le bouton
+                    resetBtn.disabled = false;
+                    resetBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Envoyer le lien de réinitialisation';
+                    
+                }, 2000);
+            });
+        }
+
+        // Fermer le modal avec Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && forgotPasswordModal.style.display === 'block') {
+                forgotPasswordModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                resetForm.style.display = 'block';
+                resetSuccess.style.display = 'none';
+                resetForm.reset();
+            }
+        });
+    </script>
+</body>
+</html>

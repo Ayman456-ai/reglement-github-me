@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livre 6 - Normes européennes | Sécurité Incendie</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header { background: linear-gradient(135deg, #1d4ed8, #3b82f6); color: white; padding: 2rem 0; text-align: center; }
+        .book-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .book-header .subtitle { font-size: 1.2rem; opacity: 0.9; }
+        .book-meta { background: white; padding: 1rem; border-radius: 10px; margin: 1rem auto; max-width: 600px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .meta-item { text-align: center; }
+        .meta-item i { color: #3b82f6; margin-right: 0.5rem; }
+        .nav-breadcrumb { background: white; padding: 1rem; margin: 1rem 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .nav-breadcrumb a { color: #3b82f6; text-decoration: none; }
+        .nav-breadcrumb a:hover { text-decoration: underline; }
+        .content { background: white; padding: 2rem; margin: 1rem 0; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .chapter { margin-bottom: 2rem; padding: 1.5rem; border-left: 4px solid #3b82f6; background: #f8f9fa; border-radius: 0 8px 8px 0; }
+        .chapter h3 { color: #1d4ed8; margin-bottom: 1rem; font-size: 1.3rem; }
+        .chapter-content { margin-left: 1rem; }
+        .chapter-content h4 { color: #374151; margin: 1rem 0 0.5rem 0; }
+        .chapter-content p { margin-bottom: 0.8rem; }
+        .chapter-content ul { margin: 0.8rem 0; padding-left: 1.5rem; }
+        .chapter-content li { margin-bottom: 0.5rem; }
+        .highlight-box { background: #dbeafe; border: 1px solid #3b82f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .highlight-box h4 { color: #1d4ed8; margin-bottom: 0.5rem; }
+        .prerequisites { background: #f0f7ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .prerequisites h4 { color: #1d4ed8; margin-bottom: 0.5rem; }
+        .objectives { background: #f0f7ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .objectives h4 { color: #1d4ed8; margin-bottom: 0.5rem; }
+        .back-button { display: inline-block; background: #3b82f6; color: white; padding: 0.75rem 1.5rem; text-decoration: none; border-radius: 25px; margin: 1rem 0; transition: all 0.3s ease; }
+        .back-button:hover { background: #1d4ed8; transform: translateY(-2px); }
+        .progress-bar { background: #e5e7eb; height: 8px; border-radius: 4px; margin: 1rem 0; }
+        .progress-fill { background: linear-gradient(90deg, #3b82f6, #1d4ed8); height: 100%; border-radius: 4px; width: 85.7%; }
+        .european-box { background: #f0f7ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .european-box h4 { color: #1d4ed8; margin-bottom: 0.5rem; }
+        @media (max-width: 768px) { .book-header h1 { font-size: 2rem; } .meta-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="book-header">
+                <h1><i class="fas fa-flag"></i> Livre 6 - Normes européennes</h1>
+                <p class="subtitle">Harmonisation européenne et pratiques internationales</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="nav-breadcrumb">
+            <a href="index.html"><i class="fas fa-home"></i> Accueil</a> > 
+            <a href="index.html#formations">Formations</a> > 
+            <span>Livre 6 - Normes européennes</span>
+        </div>
+
+        <div class="book-meta">
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <strong>Niveau :</strong> Expert
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-clock"></i>
+                    <strong>Durée :</strong> 70 heures
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-calendar"></i>
+                    <strong>Mise à jour :</strong> Janvier 2025
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-list"></i>
+                    <strong>Chapitres :</strong> 5 chapitres
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p style="text-align: center; margin-top: 0.5rem; color: #666;">Progression : 6/7 livres</p>
+        </div>
+
+        <div class="objectives">
+            <h4><i class="fas fa-target"></i> Objectifs d'apprentissage</h4>
+            <p>Maîtriser les normes européennes EN, l'harmonisation réglementaire, la certification CE et les pratiques internationales en sécurité incendie.</p>
+        </div>
+
+        <div class="prerequisites">
+            <h4><i class="fas fa-exclamation-triangle"></i> Prérequis</h4>
+            <p>Livres 4 et 5 validés. Notions de base en droit européen et en normalisation recommandées.</p>
+        </div>
+
+        <div class="content">
+            <h2><i class="fas fa-list-ol"></i> Table des matières</h2>
+            
+            <div class="table-of-contents" style="background: #f8f9fa; border: 2px solid #e5e7eb; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0;">
+                <div class="toc-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                    <h3 style="color: #7c3aed; margin: 0;"><i class="fas fa-search"></i> Navigation rapide</h3>
+                    <div class="search-controls" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <input type="text" id="tocSearch" placeholder="Rechercher dans le contenu..." 
+                               style="padding: 0.5rem 1rem; border: 2px solid #d1d5db; border-radius: 20px; font-size: 0.9rem; min-width: 200px;">
+                        <select id="tocFilter" style="padding: 0.5rem 1rem; border: 2px solid #d1d5db; border-radius: 8px; font-size: 0.9rem;">
+                            <option value="all">Tous les chapitres</option>
+                            <option value="normes">Normes EN</option>
+                            <option value="harmonisation">Harmonisation</option>
+                            <option value="certification">Certification</option>
+                            <option value="international">International</option>
+                            <option value="evolution">Évolutions</option>
+                        </select>
+                        <button id="expandAll" style="padding: 0.5rem 1rem; background: #8b5cf6; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 0.9rem;">
+                            <i class="fas fa-expand-alt"></i> Tout développer
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="toc-summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="toc-item" data-category="normes" data-target="chapter-6-1" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #8b5cf6; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #7c3aed; margin-bottom: 0.5rem; font-size: 1rem;">6.1 - Normes EN (série)</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">EN 54, EN 14604, EN 13501 et marquage CE</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Détection alarme</span> <span>• DAAF</span> <span>• Classification</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="harmonisation" data-target="chapter-6-2" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #3b82f6; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #1d4ed8; margin-bottom: 0.5rem; font-size: 1rem;">6.2 - Harmonisation européenne</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Directives, transposition et évolutions réglementaires</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Directives UE</span> <span>• Réglementation FR</span> <span>• Évolutions</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="certification" data-target="chapter-6-3" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #10b981; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #059669; margin-bottom: 0.5rem; font-size: 1rem;">6.3 - Certification CE</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Organismes notifiés, procédures et marquage</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Organismes</span> <span>• Procédures</span> <span>• Marquage</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="international" data-target="chapter-6-4" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #f59e0b; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #d97706; margin-bottom: 0.5rem; font-size: 1rem;">6.4 - Pratiques internationales</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Normes ISO, standards américains et approches nationales</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• ISO</span> <span>• NFPA/UL</span> <span>• Approches nationales</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-item" data-category="evolution" data-target="chapter-6-5" style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #ef4444; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #dc2626; margin-bottom: 0.5rem; font-size: 1rem;">6.5 - Évolutions réglementaires</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0;">Tendances, innovation technologique et défis futurs</p>
+                        <div class="toc-subsections" style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                            <span>• Tendances UE</span> <span>• Innovation</span> <span>• Défis futurs</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="search-results" id="searchResults" style="display: none; background: white; border-radius: 8px; padding: 1rem; margin-top: 1rem;">
+                    <h4 style="color: #7c3aed; margin-bottom: 1rem;"><i class="fas fa-search"></i> Résultats de recherche</h4>
+                    <div id="resultsContainer"></div>
+                </div>
+            </div>
+            
+            <div class="chapter" id="chapter-6-1">
+                <h3>Chapitre 6.1 - Normes EN (série)</h3>
+                <div class="chapter-content">
+                    <h4>6.1.1 Normes EN 54 - Détection et alarme</h4>
+                    <p>EN 54-1 à EN 54-32, spécifications des composants, essais et marquage CE, certification des produits.</p>
+                    
+                    <h4>6.1.2 Normes EN 14604 - DAAF</h4>
+                    <p>Détecteurs avertisseurs autonomes de fumée, essais de performance, installation et maintenance.</p>
+                    
+                    <h4>6.1.3 Normes EN 13501 - Classification</h4>
+                    <p>Classification des produits de construction, essais de réaction au feu, marquage CE.</p>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-certificate"></i> Marquage CE</h4>
+                        <p>Le marquage CE est obligatoire pour tous les produits de construction mis sur le marché européen.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-6-2">
+                <h3>Chapitre 6.2 - Harmonisation européenne</h3>
+                <div class="chapter-content">
+                    <h4>6.2.1 Directives européennes</h4>
+                    <p>Directive 89/106/CEE, Règlement (UE) 305/2011, harmonisation des exigences, libre circulation.</p>
+                    
+                    <h4>6.2.2 Règlementation française</h4>
+                    <p>Transposition des directives, arrêtés d'application, coexistence avec les normes NF, période de transition.</p>
+                    
+                    <h4>6.2.3 Évolutions réglementaires</h4>
+                    <p>Nouvelles directives, modifications des normes, impact sur les installations existantes, mise à jour.</p>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-6-3">
+                <h3>Chapitre 6.3 - Certification CE</h3>
+                <div class="chapter-content">
+                    <h4>6.3.1 Organismes notifiés</h4>
+                    <p>Liste des organismes notifiés, compétences, procédures de certification, surveillance du marché.</p>
+                    
+                    <h4>6.3.2 Procédures de certification</h4>
+                    <p>Évaluation de conformité, essais de type, surveillance de production, déclaration de conformité.</p>
+                    
+                    <h4>6.3.3 Marquage et étiquetage</h4>
+                    <p>Marquage CE, marquage NF, étiquetage des produits, traçabilité, documentation technique.</p>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-6-4">
+                <h3>Chapitre 6.4 - Pratiques internationales</h3>
+                <div class="chapter-content">
+                    <h4>6.4.1 Normes ISO</h4>
+                    <p>ISO 7240 (détection), ISO 14696 (essais de réaction au feu), ISO 16730 (ingénierie de sécurité incendie).</p>
+                    
+                    <h4>6.4.2 Standards américains</h4>
+                    <p>NFPA, UL, FM Global, comparaison avec les normes européennes, équivalences.</p>
+                    
+                    <h4>6.4.3 Approches nationales</h4>
+                    <p>Réglementations allemande, britannique, italienne, espagnole, points communs et différences.</p>
+                </div>
+            </div>
+
+            <div class="chapter" id="chapter-6-5">
+                <h3>Chapitre 6.5 - Évolutions réglementaires</h3>
+                <div class="chapter-content">
+                    <h4>6.5.1 Tendances européennes</h4>
+                    <p>Approche performance, ingénierie de sécurité incendie, calculs de performance, logiciels de simulation.</p>
+                    
+                    <h4>6.5.2 Innovation technologique</h4>
+                    <p>Détecteurs intelligents, systèmes communicants, IoT, intelligence artificielle, maintenance prédictive.</p>
+                    
+                    <h4>6.5.3 Défis futurs</h4>
+                    <p>Durabilité, recyclage, économie circulaire, impact environnemental, développement durable.</p>
+                </div>
+            </div>
+
+            <div class="european-box">
+                <h4><i class="fas fa-globe-europe"></i> Perspective européenne</h4>
+                <p>Ce livre inclut des études comparatives des réglementations de 15 pays européens et des retours d'expérience internationaux.</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 2rem 0;">
+            <a href="livre5.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Livre 5 - Gestion des risques
+            </a>
+            <a href="index.html#formations" class="back-button" style="background: #6b7280; margin: 0 1rem;">
+                <i class="fas fa-home"></i> Retour aux formations
+            </a>
+            <a href="livre7.html" class="back-button" style="background: #10b981;">
+                <i class="fas fa-arrow-right"></i> Livre 7 - Préparation aux examens
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Données des chapitres pour la recherche et le filtrage
+        const chaptersData = {
+            'chapter-6-1': {
+                title: '6.1 - Normes EN (série)',
+                category: 'normes',
+                keywords: ['normes', 'EN', '54', 'détection', 'alarme', 'EN54', 'DAAF', '14604', 'classification', '13501', 'essais', 'marquage', 'CE', 'certification', 'produits', 'construction', 'performance', 'installation', 'maintenance'],
+                content: 'Normes EN 54 détection alarme, EN 14604 DAAF détecteurs autonomes fumée, EN 13501 classification produits construction essais réaction feu marquage CE'
+            },
+            'chapter-6-2': {
+                title: '6.2 - Harmonisation européenne',
+                category: 'harmonisation',
+                keywords: ['harmonisation', 'européenne', 'directives', '89/106/CEE', 'règlement', '305/2011', 'exigences', 'libre', 'circulation', 'transposition', 'arrêtés', 'application', 'normes', 'NF', 'période', 'transition', 'évolutions', 'modifications', 'installations', 'existantes'],
+                content: 'Directives européennes 89/106/CEE règlement 305/2011 harmonisation exigences libre circulation, transposition française arrêtés normes NF période transition, évolutions réglementaires modifications installations existantes'
+            },
+            'chapter-6-3': {
+                title: '6.3 - Certification CE',
+                category: 'certification',
+                keywords: ['certification', 'CE', 'organismes', 'notifiés', 'liste', 'compétences', 'procédures', 'surveillance', 'marché', 'évaluation', 'conformité', 'essais', 'type', 'production', 'déclaration', 'marquage', 'NF', 'étiquetage', 'traçabilité', 'documentation', 'technique'],
+                content: 'Organismes notifiés liste compétences procédures certification surveillance marché, évaluation conformité essais type surveillance production déclaration, marquage CE NF étiquetage traçabilité documentation technique'
+            },
+            'chapter-6-4': {
+                title: '6.4 - Pratiques internationales',
+                category: 'international',
+                keywords: ['pratiques', 'internationales', 'normes', 'ISO', '7240', 'détection', '14696', 'essais', 'réaction', 'feu', '16730', 'ingénierie', 'sécurité', 'incendie', 'standards', 'américains', 'NFPA', 'UL', 'FM', 'Global', 'comparaison', 'européennes', 'équivalences', 'approches', 'nationales', 'allemande', 'britannique', 'italienne', 'espagnole'],
+                content: 'Normes ISO 7240 détection 14696 essais réaction feu 16730 ingénierie sécurité incendie, standards américains NFPA UL FM Global comparaison européennes équivalences, approches nationales allemande britannique italienne espagnole'
+            },
+            'chapter-6-5': {
+                title: '6.5 - Évolutions réglementaires',
+                category: 'evolution',
+                keywords: ['évolutions', 'réglementaires', 'tendances', 'européennes', 'approche', 'performance', 'ingénierie', 'sécurité', 'incendie', 'calculs', 'logiciels', 'simulation', 'innovation', 'technologique', 'détecteurs', 'intelligents', 'systèmes', 'communicants', 'IoT', 'intelligence', 'artificielle', 'maintenance', 'prédictive', 'défis', 'futurs', 'durabilité', 'recyclage', 'économie', 'circulaire', 'impact', 'environnemental', 'développement', 'durable'],
+                content: 'Tendances européennes approche performance ingénierie sécurité incendie calculs logiciels simulation, innovation technologique détecteurs intelligents systèmes communicants IoT intelligence artificielle maintenance prédictive, défis futurs durabilité recyclage économie circulaire impact environnemental développement durable'
+            }
+        };
+
+        // Navigation vers les chapitres
+        document.querySelectorAll('.toc-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const target = this.getAttribute('data-target');
+                const element = document.getElementById(target);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Effet de surbrillance
+                    element.style.boxShadow = '0 0 20px rgba(139, 92, 246, 0.3)';
+                    setTimeout(() => {
+                        element.style.boxShadow = '';
+                    }, 2000);
+                }
+            });
+
+            // Effet hover
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+                this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            });
+
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '';
+            });
+        });
+
+        // Fonction de recherche avec scoring de pertinence
+        function searchChapters(query) {
+            if (!query.trim()) {
+                document.getElementById('searchResults').style.display = 'none';
+                document.querySelector('.toc-summary').style.display = 'grid';
+                return;
+            }
+
+            const results = [];
+            const searchTerms = query.toLowerCase().split(' ').filter(term => term.length > 2);
+
+            Object.entries(chaptersData).forEach(([id, data]) => {
+                let score = 0;
+                const searchableText = (data.title + ' ' + data.content + ' ' + data.keywords.join(' ')).toLowerCase();
+
+                searchTerms.forEach(term => {
+                    // Score pour titre (poids 3)
+                    if (data.title.toLowerCase().includes(term)) score += 3;
+                    // Score pour mots-clés (poids 2)
+                    if (data.keywords.some(keyword => keyword.toLowerCase().includes(term))) score += 2;
+                    // Score pour contenu (poids 1)
+                    if (data.content.toLowerCase().includes(term)) score += 1;
+                });
+
+                if (score > 0) {
+                    results.push({ id, data, score });
+                }
+            });
+
+            results.sort((a, b) => b.score - a.score);
+            displaySearchResults(results, query);
+        }
+
+        // Affichage des résultats de recherche
+        function displaySearchResults(results, query) {
+            const resultsContainer = document.getElementById('resultsContainer');
+            const searchResults = document.getElementById('searchResults');
+
+            if (results.length === 0) {
+                resultsContainer.innerHTML = '<p style="color: #666; font-style: italic;">Aucun résultat trouvé pour "' + query + '"</p>';
+            } else {
+                let html = '';
+                results.forEach(result => {
+                    const categoryColors = {
+                        'normes': '#8b5cf6',
+                        'harmonisation': '#3b82f6',
+                        'certification': '#10b981',
+                        'international': '#f59e0b',
+                        'evolution': '#ef4444'
+                    };
+                    const color = categoryColors[result.data.category] || '#6b7280';
+                    
+                    html += `
+                        <div class="search-result-item" data-target="${result.id}" style="
+                            background: white; 
+                            border-left: 4px solid ${color}; 
+                            padding: 1rem; 
+                            margin-bottom: 0.5rem; 
+                            border-radius: 0 8px 8px 0; 
+                            cursor: pointer;
+                            transition: all 0.3s ease;
+                        ">
+                            <h5 style="color: ${color}; margin-bottom: 0.5rem; font-size: 0.95rem;">${result.data.title}</h5>
+                            <p style="font-size: 0.85rem; color: #666; margin: 0;">${result.data.content}</p>
+                            <div style="margin-top: 0.5rem; font-size: 0.75rem; color: #888;">Score de pertinence: ${result.score}</div>
+                        </div>
+                    `;
+                });
+                resultsContainer.innerHTML = html;
+
+                // Ajouter les événements de clic aux résultats
+                document.querySelectorAll('.search-result-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        const target = this.getAttribute('data-target');
+                        const element = document.getElementById(target);
+                        if (element) {
+                            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            element.style.boxShadow = '0 0 20px rgba(139, 92, 246, 0.3)';
+                            setTimeout(() => { element.style.boxShadow = ''; }, 2000);
+                        }
+                    });
+
+                    item.addEventListener('mouseenter', function() {
+                        this.style.backgroundColor = '#f8f9fa';
+                        this.style.transform = 'translateX(5px)';
+                    });
+
+                    item.addEventListener('mouseleave', function() {
+                        this.style.backgroundColor = 'white';
+                        this.style.transform = 'translateX(0)';
+                    });
+                });
+            }
+
+            document.querySelector('.toc-summary').style.display = 'none';
+            searchResults.style.display = 'block';
+        }
+
+        // Filtrage par catégorie
+        function filterByCategory(category) {
+            const items = document.querySelectorAll('.toc-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Expand/Collapse all chapters
+        let allExpanded = false;
+        function toggleAllChapters() {
+            const chapters = document.querySelectorAll('.chapter');
+            const button = document.getElementById('expandAll');
+            
+            chapters.forEach(chapter => {
+                const content = chapter.querySelector('.chapter-content');
+                if (content) {
+                    if (allExpanded) {
+                        content.style.display = 'none';
+                        chapter.style.cursor = 'pointer';
+                    } else {
+                        content.style.display = 'block';
+                        chapter.style.cursor = 'default';
+                    }
+                }
+            });
+            
+            allExpanded = !allExpanded;
+            button.innerHTML = allExpanded ? 
+                '<i class="fas fa-compress-alt"></i> Tout réduire' : 
+                '<i class="fas fa-expand-alt"></i> Tout développer';
+        }
+
+        // Event listeners
+        document.getElementById('tocSearch').addEventListener('input', function() {
+            searchChapters(this.value);
+        });
+
+        document.getElementById('tocFilter').addEventListener('change', function() {
+            filterByCategory(this.value);
+            // Réinitialiser la recherche lors du changement de filtre
+            document.getElementById('tocSearch').value = '';
+            document.getElementById('searchResults').style.display = 'none';
+            document.querySelector('.toc-summary').style.display = 'grid';
+        });
+
+        document.getElementById('expandAll').addEventListener('click', toggleAllChapters);
+
+        // Rendre les chapitres cliquables pour expand/collapse individuel
+        document.querySelectorAll('.chapter h3').forEach(header => {
+            header.style.cursor = 'pointer';
+            header.addEventListener('click', function() {
+                const content = this.parentElement.querySelector('.chapter-content');
+                if (content) {
+                    if (content.style.display === 'none') {
+                        content.style.display = 'block';
+                        this.innerHTML = this.innerHTML.replace('▶', '▼');
+                    } else {
+                        content.style.display = 'none';
+                        this.innerHTML = this.innerHTML.replace('▼', '▶');
+                        if (!this.innerHTML.includes('▶')) {
+                            this.innerHTML = '▶ ' + this.innerHTML;
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
